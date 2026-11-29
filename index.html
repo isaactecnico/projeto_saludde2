@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saúde Tiradentes</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header-auth.css">
 </head>
 
 <body>
@@ -32,14 +33,9 @@
 
         </nav>
 
-        <div class="header-buttons">
-
-            <a class="btn-login" href="cadastro.html">Entrar</a>
-
-            <a href="cadastro.html"><button class="btn-cadastro">
-                Cadastro
-            </button></a>
-
+        <div class="header-buttons auth-actions" data-auth-controls>
+            <a class="auth-link auth-link-login" href="cadastro.html">Entrar</a>
+            <a class="auth-link auth-link-register" href="cadastro2.html">Cadastro</a>
         </div>
 
     </header>
@@ -92,7 +88,7 @@
 
         <div class="cards">
 
-            <div class="card">
+            <div class="card" data-registration-option>
                 <img src="img/user-round.png" alt="">
                 <h2>Cadastro</h2>
 
@@ -206,13 +202,13 @@
             </iframe>
 
         </div>
-        <section class="cta">
+        <section class="cta" data-registration-option>
 
             <h1>
                 Faça seu cadastro e tenha acesso aos serviços de saúde.
             </h1>
 
-            <a class="btn-primary" href="cadastro.html">
+            <a class="btn-primary" href="cadastro2.html">
                 Fazer Cadastro
             </a>
 
@@ -272,6 +268,7 @@
 
     </footer>
 
+    <script type="module" src="header-auth.js"></script>
 </body>
 5
 

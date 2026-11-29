@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mapa de Segurança</title>
     <link rel="stylesheet" href="mapa.css">
+    <link rel="stylesheet" href="header-auth.css">
 </head>
 
 <body>
@@ -26,9 +27,9 @@
             <a href="chat.html">Chat Saúde</a>
         </nav>
 
-        <div class="buttons">
-            <a class="btn-outline" href="cadastro.html">Entrar</a>
-            <a class="btn-primary" href="cadastro.html">Cadastrar</a>
+        <div class="buttons auth-actions" data-auth-controls>
+            <a class="auth-link auth-link-login" href="cadastro.html">Entrar</a>
+            <a class="auth-link auth-link-register" href="cadastro2.html">Cadastrar</a>
         </div>
     </header>
 
@@ -100,6 +101,7 @@
 
     </section>
 
+    <script type="module" src="header-auth.js"></script>
 </body>
 
 </html>

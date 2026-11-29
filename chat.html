@@ -7,6 +7,7 @@
     <title>Chat Saúde Tiradentes</title>
 
     <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="header-auth.css">
 </head>
 
 <body>
@@ -25,55 +26,53 @@
             <a href="index.html">Início</a>
             <a href="chat.html" class="active">Chat</a>
             <a href="mapa.html">Mapa</a>
-            <a href="cadastro.html">Cadastro</a>
+            <a href="cadastro2.html">Cadastro</a>
         </nav>
 
-        <div class="header-buttons">
-            <a href="cadastro.html"><button class="btn-login">Entrar</button></a>
-            <a href="cadastro.html"><button class="btn-cadastro">Cadastro</button></a>
+        <div class="header-buttons auth-actions" data-auth-controls>
+            <a class="auth-link auth-link-login" href="cadastro.html">Entrar</a>
+            <a class="auth-link auth-link-register" href="cadastro2.html">Cadastro</a>
         </div>
 
     </header>
 
-    <section class="chat-container">
+    <main class="chat-container">
 
-        <div class="sidebar">
+        <aside class="sidebar" aria-label="Histórico de conversas">
 
             <div class="sidebar-top">
-                <h1>Chats</h1>
-                <button>+</button>
-            </div>
-
-            <div class="chat-list active-chat">
                 <div>
-                    <h2>Assistente Saúde</h2>
-                    <p>Online agora</p>
+                    <p class="eyebrow">SEU ESPAÇO</p>
+                    <h1>Conversas</h1>
                 </div>
+                <button type="button" aria-label="Iniciar nova conversa" onclick="novaConversa()">+</button>
             </div>
 
-            <div class="chat-list">
-                <div>
-                    <h2>Agendamentos</h2>
-                    <p>Consultas</p>
-                </div>
+            <p class="history-label">HISTÓRICO</p>
+            <div class="conversation-list" id="conversation-list" aria-live="polite">
+                <p class="history-empty">Entre na sua conta para ver suas conversas.</p>
+            </div>
+            <div class="sidebar-footer">
+                <p>Unidade de saúde <span>Seg–Sex · 07h às 17h</span></p>
+                <p>Emergência SAMU <span>192</span></p>
             </div>
 
-        </div>
+        </aside>
 
         <!-- CHAT -->
-        <div class="chat-area">
+        <section class="chat-area" aria-label="Conversa com o assistente">
 
             <div class="chat-top">
                 <div class="chat-user">
                     <div>
                         <h2>Assistente Saúde</h2>
-                        <span>Online</span>
+                        <span><i aria-hidden="true"></i> Atendimento de saúde</span>
                     </div>
                 </div>
             </div>
 
             <!-- MENSAGENS -->
-            <div class="messages" id="messages">
+            <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions">
 
                 <div class="message bot">
                     👋 Olá! Sou o Assistente de Saúde de Tiradentes.<br> Como posso te ajudar hoje?
@@ -83,46 +82,28 @@
 
             <!-- BOTÕES RÁPIDOS -->
             <div class="quick-buttons">
-                <button onclick="quick('consulta')">Consulta</button>
-                <button onclick="quick('vacina')">Vacina</button>
-                <button onclick="quick('exames')">Exames</button>
-                <button onclick="quick('horario')">Horário</button>
-                <button onclick="quick('emergencia')">Emergência</button>
+                <button type="button" onclick="quick('consulta')">Consulta</button>
+                <button type="button" onclick="quick('vacina')">Vacina</button>
+                <button type="button" onclick="quick('exames')">Exames</button>
+                <button type="button" onclick="quick('horario')">Horário</button>
+                <button type="button" onclick="quick('emergencia')">Emergência</button>
             </div>
 
             <!-- INPUT -->
-            <div class="chat-input">
+            <form class="chat-input" id="chat-form">
 
-                <input id="input" type="text" placeholder="Digite sua mensagem...">
+                <input id="input" type="text" placeholder="Escreva sua mensagem..." aria-label="Sua mensagem" autocomplete="off">
 
-                <button onclick="send()">➤</button>
+                <button type="submit" aria-label="Enviar mensagem">➤</button>
 
-            </div>
+            </form>
 
-        </div>
+        </section>
 
-        <!-- INFO -->
-        <div class="info-panel">
+    </main>
 
-            <h1>Informações</h1>
-
-            <div class="info-card">
-                <h2>Horário</h2>
-                <p>Segunda a Sexta</p>
-                <span>07h às 17h</span>
-            </div>
-
-            <div class="info-card">
-                <h2>Emergência</h2>
-                <p>SAMU</p>
-                <span>192</span>
-            </div>
-
-        </div>
-
-    </section>
-
-    <script src="chats.js"></script>
+    <script type="module" src="chats.js"></script>
+    <script type="module" src="header-auth.js"></script>
 
 </body>
 

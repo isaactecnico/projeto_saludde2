@@ -1,5 +1,5 @@
 
-import { supabase } from "./supabase.js";
+import { supabase, syncUserProfile } from "./supabase.js";
 
 // Animação do título
 const texto = "Bem-vindo de volta! Saúde Tiradentes";
@@ -38,12 +38,10 @@ const birthInput = document.getElementById("birthInput");
 const rememberRow = document.getElementById("rememberRow");
 const submitBtn = document.getElementById("submitBtn");
 const registerText = document.getElementById("registerText");
-const toggleAuth = document.getElementById("toggleAuth");
 const authForm = document.getElementById("authForm");
 const formMessage = document.getElementById("formMessage");
 
 const headerLoginBtn = document.getElementById("headerLoginBtn");
-const headerCadastroBtn = document.getElementById("headerCadastroBtn");
 
 let isRegister = false;
 
@@ -86,32 +84,17 @@ function setFormMode(mode) {
 
     submitBtn.textContent = isRegister ? "Cadastrar" : "Entrar";
 
-    toggleAuth.textContent = isRegister
-        ? "Entrar agora"
-        : "Cadastrar agora";
-
     registerText.textContent = isRegister
         ? "Já tem uma conta?"
         : "Ainda não tem conta?";
 
     headerLoginBtn?.classList.toggle("active", !isRegister);
-    headerCadastroBtn?.classList.toggle("active", isRegister);
 
     showMessage("");
 }
 
-// Alternar entre login e cadastro
-toggleAuth.addEventListener("click", (event) => {
-    event.preventDefault();
-    setFormMode(isRegister ? "login" : "register");
-});
-
 headerLoginBtn?.addEventListener("click", () => {
     setFormMode("login");
-});
-
-headerCadastroBtn?.addEventListener("click", () => {
-    setFormMode("register");
 });
 
 // Enviar formulário ao Supabase
@@ -151,6 +134,7 @@ authForm.addEventListener("submit", async (event) => {
             if (error) throw error;
 
             if (data.session) {
+                await syncUserProfile(data.user);
                 showMessage("Cadastro realizado com sucesso! Redirecionando...");
             } else {
                 showMessage(
@@ -174,6 +158,7 @@ authForm.addEventListener("submit", async (event) => {
                 throw new Error("Não foi possível iniciar sua sessão.");
             }
 
+            await syncUserProfile(data.user);
             showMessage("Login realizado com sucesso! Redirecionando...");
 
             setTimeout(() => {
@@ -189,4 +174,8 @@ authForm.addEventListener("submit", async (event) => {
     }
 });
 
-setFormMode("login");
+setFormMode(
+    new URLSearchParams(window.location.search).get("modo") === "cadastro"
+        ? "register"
+        : "login"
+);

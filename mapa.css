@@ -12,8 +12,8 @@ html {
 }
 
 body {
-    background: linear-gradient(135deg, #020617, #0f172a 45%, #111827);
-    color: #f8fafc;
+    background: #ffffff;
+    color: #1f2937;
     overflow-x: hidden;
     animation: fadeBody 1s ease;
 }
@@ -71,7 +71,7 @@ body {
 header {
     width: 100%;
     min-height: 85px;
-    background: rgba(2, 6, 23, 0.95);
+    background: rgba(17, 24, 39, 0.98);
     backdrop-filter: blur(12px);
     display: flex;
     justify-content: space-between;
@@ -81,7 +81,7 @@ header {
     top: 0;
     z-index: 999;
     color: #fff;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid #374151;
     animation: slideTop 0.8s ease;
 }
 
@@ -169,7 +169,7 @@ nav a.active {
 
 .btn-outline {
     display: inline-block;
-    border: 1px solid #444;
+    border: 1px solid #4b5563;
     background: transparent;
     color: #fff;
     text-decoration: none;
@@ -206,7 +206,7 @@ nav a.active {
 .top h1 {
     font-size: 52px;
     font-weight: 900;
-    color: #f8fafc;
+    color: #111827;
 }
 
 .top span {
@@ -216,7 +216,7 @@ nav a.active {
 
 .top p {
     margin-top: 15px;
-    color: #cbd5e1;
+    color: #4b5563;
     font-size: 17px;
     line-height: 1.7;
 }
@@ -235,7 +235,7 @@ nav a.active {
 .search-box select {
     padding: 14px 16px;
     border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid #d1d5db;
     width: 250px;
     background: rgba(255, 255, 255, 0.95);
     transition: 0.3s;

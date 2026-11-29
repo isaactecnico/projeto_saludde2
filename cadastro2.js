@@ -1,5 +1,5 @@
 
-import { supabase } from "./supabase.js";
+import { supabase, syncUserProfile } from "./supabase.js";
 
 const form = document.getElementById("authForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -80,6 +80,7 @@ form.addEventListener("submit", async (event) => {
         }
 
         if (data.session) {
+            await syncUserProfile(data.user);
             showMessage("Conta criada com sucesso! Redirecionando...");
 
             setTimeout(() => {

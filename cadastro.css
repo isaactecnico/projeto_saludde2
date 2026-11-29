@@ -6,8 +6,8 @@
 }
 
 body {
-    background: linear-gradient(135deg, #020617, #0f172a 50%, #111827);
-    color: #f8fafc;
+    background: #ffffff;
+    color: #1f2937;
     overflow-x: hidden;
     animation: fadePage 0.8s ease;
 }
@@ -30,8 +30,8 @@ body {
 header {
     width: 100%;
     min-height: 90px;
-    background: rgba(2, 6, 23, 0.92);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #e5e7eb;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -67,11 +67,11 @@ header {
 }
 
 .logo-area h2 {
-    color: white;
+    color: #1f2937;
 }
 
 .logo-area p {
-    color: #9ca3af;
+    color: #6b7280;
     font-size: 13px;
 }
 
@@ -83,7 +83,7 @@ nav {
 }
 
 nav a {
-    color: white;
+    color: #1f2937;
     text-decoration: none;
     transition: 0.3s;
 }
@@ -108,9 +108,9 @@ nav a:hover {
 }
 
 .btn-login {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: white;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    color: #1f2937;
 }
 
 .btn-login:hover,
@@ -121,9 +121,11 @@ nav a:hover {
 }
 
 .btn-cadastro {
+    display: inline-block;
     background: linear-gradient(90deg, #2563EB, #3b82f6);
     border: none;
     color: white;
+    text-decoration: none;
 }
 
 .btn-cadastro:hover,
@@ -138,7 +140,7 @@ nav a:hover {
 .login-section {
     width: 100%;
     min-height: 100vh;
-    background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.28), transparent 35%), radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.2), transparent 25%), linear-gradient(135deg, #020617, #0f172a 50%, #111827);
+    background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 35%), radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.1), transparent 25%), #ffffff;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -171,7 +173,7 @@ nav a:hover {
 /* ================= DIGITAÇÃO ================= */
 
 .typing {
-    color: white;
+    color: #111827;
     font-size: clamp(2rem, 3.2vw, 4.2rem);
     margin-top: 20px;
     line-height: 1.1;
@@ -195,7 +197,7 @@ nav a:hover {
 /* ================= TITULO SECUNDÁRIO ================= */
 
 .left-login h1 {
-    color: white;
+    color: #111827;
     font-size: clamp(2rem, 3.6vw, 4.2rem);
     margin-top: 20px;
     line-height: 1.1;
@@ -203,7 +205,7 @@ nav a:hover {
 }
 
 .left-login p {
-    color: rgba(248, 250, 252, 0.82);
+    color: #4b5563;
     font-size: 1rem;
     line-height: 1.7;
     margin-top: 16px;
@@ -241,8 +243,8 @@ nav a:hover {
     gap: 20px;
     padding: 16px 18px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
     backdrop-filter: blur(8px);
     opacity: 0;
     transform: translateX(-40px);
@@ -271,18 +273,18 @@ nav a:hover {
 .info-card img {
     width: 65px;
     padding: 15px;
-    background: #111827;
+    background: #eaf1ff;
     border-radius: 18px;
 }
 
 .info-card h2 {
-    color: #f8fafc;
+    color: #111827;
     font-size: 1.05rem;
     margin-bottom: 4px;
 }
 
 .info-card p {
-    color: #cbd5e1;
+    color: #4b5563;
     font-size: 0.95rem;
 }
 

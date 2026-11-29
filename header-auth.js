@@ -1,0 +1,157 @@
+import { supabase } from "./supabase.js";
+
+function createLink(label, href, className) {
+    const link = document.createElement("a");
+    link.className = className;
+    link.href = href;
+    link.textContent = label;
+    return link;
+}
+
+function renderAuthControls(container, user) {
+    container.replaceChildren();
+
+    if (!user) {
+        container.append(
+            createLink("Entrar", "cadastro.html", "auth-link auth-link-login"),
+            createLink(
+                "Cadastro",
+                "cadastro2.html",
+                "auth-link auth-link-register"
+            )
+        );
+        return;
+    }
+
+    const profile = document.createElement("div");
+    profile.className = "profile-menu-wrap";
+    profile.dataset.profileMenu = "";
+
+    const trigger = document.createElement("button");
+    trigger.className = "profile-trigger";
+    trigger.type = "button";
+    trigger.setAttribute("aria-label", "Abrir perfil da conta");
+    trigger.setAttribute("aria-haspopup", "true");
+    trigger.setAttribute("aria-expanded", "false");
+
+    const avatar = document.createElement("img");
+    avatar.src = "img/user-round.png";
+    avatar.alt = "";
+    trigger.append(avatar);
+
+    const menu = document.createElement("div");
+    menu.className = "profile-dropdown";
+    menu.hidden = true;
+
+    const email = document.createElement("p");
+    email.className = "profile-email";
+    email.textContent = user.email || "E-mail não disponível";
+    menu.append(email);
+
+    const signOutButton = document.createElement("button");
+    signOutButton.className = "profile-signout";
+    signOutButton.type = "button";
+    signOutButton.textContent = "Sair da conta";
+    signOutButton.addEventListener("click", async () => {
+        signOutButton.disabled = true;
+        signOutButton.textContent = "Saindo...";
+
+        try {
+            const { error } = await supabase.auth.signOut();
+            if (error) throw error;
+        } catch (error) {
+            console.error("Não foi possível sair da conta:", error);
+            signOutButton.disabled = false;
+            signOutButton.textContent = "Sair da conta";
+
+            const message = document.createElement("p");
+            message.className = "profile-error";
+            message.setAttribute("role", "alert");
+            message.textContent =
+                error.message || "Não foi possível sair da conta.";
+            menu.querySelector(".profile-error")?.remove();
+            menu.append(message);
+        }
+    });
+    menu.append(signOutButton);
+
+    trigger.addEventListener("click", () => {
+        menu.hidden = !menu.hidden;
+        trigger.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+
+    profile.append(trigger, menu);
+    container.append(profile);
+}
+
+document.addEventListener("click", (event) => {
+    document.querySelectorAll("[data-profile-menu]").forEach((profile) => {
+        if (profile.contains(event.target)) return;
+
+        const trigger = profile.querySelector(".profile-trigger");
+        const menu = profile.querySelector(".profile-dropdown");
+        menu.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+    });
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+
+    document.querySelectorAll("[data-profile-menu]").forEach((profile) => {
+        profile.querySelector(".profile-dropdown").hidden = true;
+        profile
+            .querySelector(".profile-trigger")
+            .setAttribute("aria-expanded", "false");
+    });
+});
+
+const authControls = document.querySelectorAll("[data-auth-controls]");
+const registrationOptions = Array.from(
+    document.querySelectorAll("[data-registration-option], a[href]")
+).filter((option) => {
+    if (option.hasAttribute("data-registration-option")) return true;
+    return new URL(option.href, window.location.href).pathname.endsWith(
+        "/cadastro2.html"
+    );
+});
+let receivedAuthEvent = false;
+
+function updateRegistrationOptions(user) {
+    registrationOptions.forEach((link) => {
+        link.hidden = Boolean(user);
+    });
+}
+
+registrationOptions.forEach((link) => {
+    link.hidden = true;
+});
+
+const {
+    data: { subscription }
+} = supabase.auth.onAuthStateChange((_event, session) => {
+    receivedAuthEvent = true;
+    updateRegistrationOptions(session?.user || null);
+    authControls.forEach((container) => {
+        renderAuthControls(container, session?.user || null);
+    });
+});
+
+supabase.auth.getSession()
+    .then(({ data, error }) => {
+        if (error) throw error;
+        if (receivedAuthEvent) return;
+
+        updateRegistrationOptions(data.session?.user || null);
+        authControls.forEach((container) => {
+            renderAuthControls(container, data.session?.user || null);
+        });
+    })
+    .catch((error) => {
+        console.error("Não foi possível verificar a sessão:", error);
+        updateRegistrationOptions(null);
+    });
+
+window.addEventListener("pagehide", () => subscription.unsubscribe(), {
+    once: true
+});
