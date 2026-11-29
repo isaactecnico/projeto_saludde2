@@ -447,6 +447,9 @@ nav a:hover::after {
         text-align: center;
         justify-content: center;
     }
+    .login-box {
+        order: -1;
+    }
     .left-login {
         max-width: 100%;
     }
@@ -489,5 +492,130 @@ nav a:hover::after {
     }
     .left-login h1 {
         font-size: 1.8rem;
+    }
+}
+
+header,
+.login-section,
+.left-login,
+.login-box,
+.input-box {
+    min-width: 0;
+}
+
+.left-login h1,
+.left-login p,
+.login-box h1,
+.register {
+    overflow-wrap: anywhere;
+}
+
+.input-box input {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 12px;
+        padding: 10px 5%;
+    }
+
+    header .logo-area {
+        min-width: 0;
+        width: auto;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    header .logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    header .logo-area h2 {
+        font-size: clamp(15px, 3.8vw, 20px);
+    }
+
+    header .logo-area p {
+        font-size: 11px;
+    }
+
+    header nav {
+        grid-column: 1 / -1;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    header nav a {
+        font-size: 14px;
+    }
+
+    .header-buttons {
+        width: auto;
+        justify-content: flex-end;
+    }
+
+    .login-section {
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 180px 5% 48px;
+        gap: 30px;
+    }
+
+    .left-login,
+    .login-box {
+        width: 100%;
+    }
+
+    .info-box {
+        margin-top: 28px;
+        gap: 14px;
+    }
+
+    .info-card {
+        gap: 12px;
+        padding: 13px;
+        text-align: left;
+    }
+
+    .info-card img {
+        flex: 0 0 48px;
+        width: 48px;
+        padding: 10px;
+    }
+
+    .left-login,
+    .login-box,
+    .info-card {
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-section {
+        padding: 165px 4% 36px;
+    }
+
+    .login-box {
+        padding: 26px 18px;
+        border-radius: 20px;
+    }
+
+    .login-box h1 {
+        font-size: clamp(22px, 7vw, 28px);
+    }
+
+    .input-box input {
+        padding: 14px 12px;
+    }
+
+    .register {
+        line-height: 1.6;
     }
 }

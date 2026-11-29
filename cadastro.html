@@ -26,13 +26,12 @@
 
         <nav>
             <a href="index.html">Início</a>
-            <a href="chat.html" class="active">Chat</a>
+            <a href="chat.html">Chat</a>
             <a href="mapa.html">Mapa</a>
         </nav>
 
-        <div class="header-buttons">
-            <button type="button" class="btn-login" id="headerLoginBtn">Entrar</button>
-            <a href="cadastro2.html" class="btn-cadastro" id="headerCadastroBtn">Cadastro</a>
+        <div class="header-buttons auth-actions" data-auth-controls>
+            <a class="auth-link auth-link-login" href="cadastro.html">Entrar</a>
         </div>
 
     </header>
@@ -95,22 +94,6 @@
 
             <form id="authForm">
 
-                <div class="input-box" id="nameField" style="display: none;">
-                    <input type="text" id="nameInput" placeholder="Seu nome completo" autocomplete="name">
-                </div>
-
-                <div class="input-box" id="phoneField" style="display: none;">
-                    <input type="tel" id="phoneInput" placeholder="Seu telefone" autocomplete="tel">
-                </div>
-
-                <div class="input-box" id="addressField" style="display: none;">
-                    <input type="text" id="addressInput" placeholder="Seu endereço" autocomplete="street-address">
-                </div>
-
-                <div class="input-box" id="birthField" style="display: none;">
-                    <input type="date" id="birthInput" aria-label="Data de nascimento">
-                </div>
-
                 <div class="input-box">
                     <input type="email" id="emailInput" placeholder="Seu e-mail" autocomplete="email" required>
                 </div>
@@ -119,14 +102,10 @@
                     <input type="password" id="passwordInput" placeholder="Sua senha" autocomplete="current-password" required>
                 </div>
 
-                <div class="input-box" id="confirmField" style="display: none;">
-                    <input type="password" id="confirmInput" placeholder="Confirmar senha" autocomplete="new-password">
-                </div>
-
                 <div class="remember" id="rememberRow">
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="rememberInput">
                         Lembrar de mim
                     </label>
 
@@ -143,8 +122,8 @@
             </form>
 
             <span class="register">
-                <span id="registerText">Ainda não tem conta?</span>
-            <a href="cadastro2.html">Cadastrar agora</a>
+                Não tem uma conta?
+                <a href="cadastro2.html">Crie uma agora!</a>
             </span>
 
         </div>

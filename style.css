@@ -504,6 +504,9 @@ nav a:hover::after {
     transition: 0.3s;
 }
 
+.services {
+    width: 100%;
+    background: #ffffff;
     padding: 100px 8%;
 }
 
@@ -850,5 +853,191 @@ footer {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+img,
+iframe {
+    max-width: 100%;
+}
+
+.hero,
+.acesso,
+.services,
+.chat-mapa,
+.cta,
+footer {
+    min-width: 0;
+}
+
+.hero-text,
+.cards,
+.services-grid,
+.chat-box,
+.mapa-box,
+.cta-box,
+.footer-grid {
+    min-width: 0;
+}
+
+.hero-text h1,
+.cta-box h1,
+.footer-grid p {
+    overflow-wrap: anywhere;
+}
+
+.cards,
+.services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
+.cta-register {
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.cta-register a {
+    color: #075db5;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cta-register a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 14px;
+        height: auto;
+        padding: 12px 5%;
+    }
+
+    .logo-area {
+        min-width: 0;
+    }
+
+    .logo-area h2 {
+        font-size: clamp(16px, 2.5vw, 22px);
+    }
+
+    header nav {
+        grid-column: 1 / -1;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 24px;
+    }
+
+    .header-buttons {
+        min-width: 0;
+    }
+
+    .hero {
+        min-height: 0;
+        padding: 170px 6% 70px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(2.2rem, 7vw, 3.5rem);
+    }
+
+    .acesso-title h1,
+    .services h1 {
+        font-size: clamp(2rem, 6vw, 2.8rem);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 10px 4%;
+    }
+
+    .logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .logo-area {
+        gap: 8px;
+    }
+
+    .logo-area p {
+        font-size: 11px;
+    }
+
+    header nav {
+        gap: 12px 20px;
+    }
+
+    header nav a {
+        font-size: 14px;
+    }
+
+    .auth-link {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 155px 6% 54px;
+    }
+
+    .hero-text {
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(1.9rem, 9vw, 2.5rem);
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+    }
+
+    .hero-buttons > * {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .acesso,
+    .services {
+        padding: 64px 6%;
+    }
+
+    .cards,
+    .services-grid {
+        margin-top: 32px;
+    }
+
+    .card,
+    .service-card,
+    .chat-box,
+    .mapa-box {
+        padding: 24px;
+    }
+
+    .chat-mapa {
+        padding: 70px 6%;
+    }
+
+    .cta {
+        padding: 0 6% 64px;
+    }
+
+    .cta-box {
+        padding: 28px 22px;
+    }
+
+    .cta-box h1 {
+        font-size: clamp(1.7rem, 8vw, 2rem);
+    }
+
+    footer {
+        padding: 56px 6%;
     }
 }

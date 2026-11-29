@@ -741,6 +741,13 @@ header {
 }
 
 @media (max-width: 680px) {
+    body {
+        display: flow-root;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+    }
+
     header {
         height: 68px;
     }
@@ -858,5 +865,120 @@ header {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+header,
+.chat-container,
+.sidebar,
+.chat-area,
+.chat-top,
+.messages,
+.quick-buttons,
+.chat-input {
+    min-width: 0;
+}
+
+.logo-area h2,
+.message,
+.history-empty {
+    overflow-wrap: anywhere;
+}
+
+.chat-container {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+}
+
+.chat-input input {
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    header {
+        gap: 12px;
+    }
+
+    .chat-container {
+        grid-template-columns: minmax(190px, 235px) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    .logo-area {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .logo-area h2 {
+        font-size: 15px;
+    }
+
+    .logo-area p {
+        font-size: 10px;
+    }
+
+    .auth-actions {
+        min-width: 0;
+    }
+
+    .auth-link {
+        min-height: 38px;
+        padding: 8px 11px;
+        font-size: 14px;
+    }
+
+    .chat-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 132px minmax(0, 1fr);
+    }
+
+    header,
+    .sidebar,
+    .chat-area {
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+
+    .conversation-list {
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .conversation-item {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .history-empty {
+        white-space: normal;
+    }
+}
+
+@media (max-height: 480px) and (max-width: 680px) {
+    .chat-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .quick-buttons {
+        display: none;
+    }
+
+    .chat-top {
+        padding: 8px 12px;
     }
 }

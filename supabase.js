@@ -3,11 +3,44 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const SUPABASE_URL = "https://gholkwrsszuevlvsiizn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nATiIPRZk1bPGD44CKX3Gw_1CTmt12J";
+export const REMEMBER_SESSION_KEY = "saude_tiradentes_lembrar";
+
+const authStorage = {
+    getItem(key) {
+        const remember = localStorage.getItem(REMEMBER_SESSION_KEY);
+
+        if (remember === "true") return localStorage.getItem(key);
+        if (remember === "false") return sessionStorage.getItem(key);
+
+        return sessionStorage.getItem(key) || localStorage.getItem(key);
+    },
+    setItem(key, value) {
+        const remember = localStorage.getItem(REMEMBER_SESSION_KEY) !== "false";
+        const storage = remember ? localStorage : sessionStorage;
+        const otherStorage = remember ? sessionStorage : localStorage;
+
+        storage.setItem(key, value);
+        otherStorage.removeItem(key);
+    },
+    removeItem(key) {
+        localStorage.removeItem(key);
+        sessionStorage.removeItem(key);
+    }
+};
 
 export const supabase = createClient(
     SUPABASE_URL,
-    SUPABASE_KEY
+    SUPABASE_KEY,
+    {
+        auth: {
+            storage: authStorage
+        }
+    }
 );
+
+export function setRememberSession(remember) {
+    localStorage.setItem(REMEMBER_SESSION_KEY, String(remember));
+}
 
 export async function syncUserProfile(user) {
     if (!user?.id) {

@@ -1,4 +1,4 @@
-import { supabase } from "./supabase.js";
+import { REMEMBER_SESSION_KEY, supabase } from "./supabase.js";
 
 function createLink(label, href, className) {
     const link = document.createElement("a");
@@ -13,12 +13,7 @@ function renderAuthControls(container, user) {
 
     if (!user) {
         container.append(
-            createLink("Entrar", "cadastro.html", "auth-link auth-link-login"),
-            createLink(
-                "Cadastro",
-                "cadastro2.html",
-                "auth-link auth-link-register"
-            )
+            createLink("Entrar", "cadastro.html", "auth-link auth-link-login")
         );
         return;
     }
@@ -84,6 +79,21 @@ function renderAuthControls(container, user) {
     container.append(profile);
 }
 
+function redirectRememberedUser(user) {
+    const isAuthPage = ["/cadastro.html", "/cadastro2.html"].some((page) =>
+        window.location.pathname.endsWith(page)
+    );
+    const shouldRedirect =
+        user &&
+        isAuthPage &&
+        localStorage.getItem(REMEMBER_SESSION_KEY) === "true";
+
+    if (!shouldRedirect) return false;
+
+    window.location.replace("index.html");
+    return true;
+}
+
 document.addEventListener("click", (event) => {
     document.querySelectorAll("[data-profile-menu]").forEach((profile) => {
         if (profile.contains(event.target)) return;
@@ -131,9 +141,13 @@ const {
     data: { subscription }
 } = supabase.auth.onAuthStateChange((_event, session) => {
     receivedAuthEvent = true;
-    updateRegistrationOptions(session?.user || null);
+    const user = session?.user || null;
+
+    if (redirectRememberedUser(user)) return;
+
+    updateRegistrationOptions(user);
     authControls.forEach((container) => {
-        renderAuthControls(container, session?.user || null);
+        renderAuthControls(container, user);
     });
 });
 
@@ -142,9 +156,12 @@ supabase.auth.getSession()
         if (error) throw error;
         if (receivedAuthEvent) return;
 
-        updateRegistrationOptions(data.session?.user || null);
+        const user = data.session?.user || null;
+        if (redirectRememberedUser(user)) return;
+
+        updateRegistrationOptions(user);
         authControls.forEach((container) => {
-            renderAuthControls(container, data.session?.user || null);
+            renderAuthControls(container, user);
         });
     })
     .catch((error) => {
