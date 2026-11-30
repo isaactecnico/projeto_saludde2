@@ -1,0 +1,154 @@
+SAUDE TIRADENTES - GUIA RESUMIDO DO PROJETO
+
+1. OBJETIVO E TELAS
+
+O Saúde Tiradentes e um site informativo de saude para Cidade Tiradentes.
+As telas principais sao:
+- Inicio (index.html): apresenta a plataforma e leva aos outros recursos.
+- Chat (chat.html): conversa com o assistente e mostra o historico da conta.
+- Mapa (mapa.html): filtra servicos e permite procurar unidade proxima.
+- Login (cadastro.html) e criacao de conta (cadastro2.html).
+- Termos e Privacidade (termos-privacidade.html).
+
+2. COMO O CODIGO SE ORGANIZA
+
+- HTML descreve conteudo e estrutura de cada tela.
+- CSS controla cores, dimensoes, espacamento, layout responsivo e animacoes.
+- JavaScript conecta botoes e formularios aos servicos e atualiza a tela.
+- Supabase fornece autenticacao, banco PostgreSQL e funcoes de servidor.
+
+Arquivos principais:
+- index.html / home.css: pagina inicial.
+- chat.html / chat.css / chats.js: chat, envio de mensagens e historico.
+- mapa.html / mapa.css / mapa.js: mapa e busca de unidades.
+- cadastro.html / cadastro.css / cadastro.js: login.
+- cadastro2.html / cadastro2.css / cadastro2.js: cadastro e consentimentos.
+- termos-privacidade.html / legal.css: documentos legais.
+- header-auth.js / header-auth.css: cabecalho e controles de sessao compartilhados.
+- supabase.js: cliente Supabase e funcoes comuns de perfil e consentimento.
+- supabase/migrations/: criacao e alteracoes do esquema, politicas e funcoes SQL.
+- supabase/functions/: funcoes de servidor chat-ia, buscar-unidade e atualizar-fontes.
+- server.js: servidor Express separado com endpoint /chat antigo; o fluxo atual
+  das paginas usa principalmente as Edge Functions do Supabase.
+
+3. FLUXOS E SERVICOS EXTERNOS
+
+Conta:
+1. O cadastro envia e-mail, senha e dados de perfil ao Supabase Auth.
+2. Um gatilho no banco cria o perfil correspondente em public.usuarios.
+3. Com uma sessao ativa, o cabecalho substitui "Entrar" por um menu de perfil.
+   A preferencia "Lembrar de mim" seleciona armazenamento local ou da sessao.
+4. No cadastro tambem sao exigidos aceite dos Termos e ciencia da Politica.
+   A funcao SQL registrar_consentimentos grava as versoes e manifestacoes.
+
+Chat:
+1. chats.js verifica a sessao e carrega conversas e mensagens do usuario.
+2. O envio chama a Edge Function chat-ia com o texto e, se existir, o ID da
+   conversa. A funcao valida a sessao, prepara contexto e consulta Google Gemini.
+3. A resposta pode incluir resposta informativa, sintomas e avaliacao de atencao.
+   Conversas, mensagens e avaliacoes sao persistidas no banco para o historico.
+4. A IA nao substitui profissionais; emergencias devem ser encaminhadas para
+   atendimento imediato (SAMU 192).
+
+Mapa:
+1. mapa.js atualiza os links e o mapa incorporado do Google Maps com o filtro.
+2. Para procurar a unidade mais proxima, o usuario precisa estar autenticado e
+   confirmar o envio do endereco.
+3. buscar-unidade valida a sessao, geocodifica endereco via Nominatim, procura
+   unidades no Overpass API e calcula a distancia aproximada em linha reta.
+4. Gemini pode redigir uma frase sobre o resultado. O endereco nao e enviado ao
+   Gemini nem armazenado pela aplicacao nessa busca.
+
+Servicos externos: Supabase (conta, dados e funcoes), Google Gemini (respostas),
+OpenStreetMap Nominatim (endereco/coordenadas), Overpass API (unidades) e
+Google Maps (mapa e buscas). A tabela unidades_saude existe no banco, mas a
+busca proxima implementada consulta dados do OpenStreetMap/Overpass.
+
+4. BANCO DE DADOS: TABELAS E CHAVES
+
+As tabelas estao no schema public. PK significa chave primaria; FK, chave
+estrangeira. UUID identifica contas/conversas; BIGINT identity e usado em
+varios catalogos e tabelas de associacao.
+
+CONTAS E CONSENTIMENTOS
+- papeis: PK id; nome e unico. Define papeis como usuario/administrador.
+- usuarios: PK id, que tambem e FK para auth.users(id); papel_id e FK para
+  papeis(id). O perfil guarda nome, e-mail, telefone, nascimento e estado ativo.
+- documentos_versoes: PK id; UNIQUE(tipo, versao) impede duplicar uma versao do
+  mesmo documento. Tipos incluem termos_uso, politica_privacidade e dados_saude.
+- consentimentos: PK id; usuario_id -> usuarios(id); documento_versao_id ->
+  documentos_versoes(id). UNIQUE(usuario_id, documento_versao_id) guarda um
+  registro por usuario e versao de documento.
+- consentimento_manifestacoes: PK id; usuario_id -> usuarios(id) e
+  documento_versao_id -> documentos_versoes(id). Registra aceite, finalidade e
+  data da manifestacao, preservando registros de consentimento.
+
+CHAT E DADOS ASSOCIADOS
+- conversas: PK id; usuario_id -> usuarios(id). Tambem declara UNIQUE(id,
+  usuario_id), usado como chave referenciada composta para validar dono.
+- mensagens: PK id; FK composta (conversa_id, usuario_id) -> conversas(id,
+  usuario_id). Assim, a mensagem fica vinculada a uma conversa e ao mesmo dono.
+  remetente aceita usuario ou ia.
+- avaliacoes: PK id; mesma FK composta (conversa_id, usuario_id) para conversas.
+  Guarda resumo, orientacao e nivel_atencao.
+- sintomas: PK id; nome e unico, formando o catalogo de sintomas.
+- avaliacao_sintomas: PK id; FK composta (avaliacao_id, usuario_id) ->
+  avaliacoes(id, usuario_id); sintoma_id -> sintomas(id). UNIQUE
+  (avaliacao_id, sintoma_id) evita repetir o sintoma na mesma avaliacao.
+- fontes_informacao: PK id; catalogo de fontes e seus URLs.
+- avaliacao_fontes: PK id; FK composta (avaliacao_id, usuario_id) ->
+  avaliacoes(id, usuario_id); fonte_id -> fontes_informacao(id). UNIQUE
+  (avaliacao_id, fonte_id) evita associar a mesma fonte duas vezes a avaliacao.
+- feedbacks: PK id; FK composta (conversa_id, usuario_id) -> conversas(id,
+  usuario_id); UNIQUE(conversa_id, usuario_id) limita um feedback por conversa.
+
+OUTRAS TABELAS
+- unidades_saude: PK id; dados de unidades, endereco e coordenadas. No esquema
+  atual nao declara FK para outras tabelas.
+- logs_auditoria: PK id; usuario_id -> usuarios(id), opcional. Se o perfil for
+  excluido, ON DELETE SET NULL preserva o registro sem o usuario associado.
+
+REGRAS IMPORTANTES DO BANCO
+- ON DELETE CASCADE em perfil/conversa/avaliacao remove dados dependentes quando
+  o registro pai e excluido (por exemplo, mensagens da conversa).
+- As migrations ativam RLS (Row Level Security) para limitar o acesso por linha.
+  Em geral, usuarios veem seus proprios dados e ha politicas especiais de admin.
+- papeis define permissao logica; e_administrador() verifica o papel e se a conta
+  esta ativa.
+- O trigger ao_criar_conta cria usuarios quando uma conta entra em auth.users.
+  Triggers tambem atualizam atualizado_em em usuarios e conversas.
+- registrar_consentimentos valida a autenticacao e os aceites antes de registrar
+  versoes em consentimentos e consentimento_manifestacoes.
+
+5. ESTILO, ANIMACOES E RESPONSIVIDADE
+
+Os estilos ficam principalmente nos CSS de cada tela; header-auth.css e
+site-footer.css compartilham visual de cabecalho/rodape. As cores, sombras,
+bordas arredondadas, gradientes e espacamentos formam a identidade visual.
+
+Os efeitos sao feitos em CSS com @keyframes, animation e transition, sem
+depender de uma biblioteca de animacao. Exemplos encontrados:
+- fadePage/pageFade/fadeBody: entrada gradual da pagina.
+- dropHeader/headerDrop/slideTop: cabecalho ou conteudo entra deslizando.
+- slideLeft/slideRight/cardIn/popIn/cardUp/zoomIn: entrada de blocos e cartoes.
+- glowText/blink: brilho de titulo e cursor animado do login.
+- floatBox/floating: leve movimento vertical continuo em alguns elementos.
+- heartPulse/heartBeat: pulsacao decorativa do coracao.
+- :hover e transition: botoes, links e cartoes mudam suavemente de cor,
+  sombra, escala ou posicao ao passar o mouse.
+
+Os media queries reorganizam cabecalho, colunas, formularios, cartoes e chat
+conforme a largura; no chat, o historico vira um painel que pode ser aberto ou
+fechado em telas menores. Ha regras prefers-reduced-motion em estilos para
+reduzir/remover movimento quando o sistema do usuario pede menos animacao.
+
+As paginas foram verificadas em larguras representativas de 294, 390, 768 e
+1280 px. Nessa verificacao nao foi observado transbordamento horizontal
+relevante; nao foram necessarias alteracoes visuais.
+
+6. EXECUCAO LOCAL
+
+Na pasta do projeto, execute:
+python -m http.server 4173 --bind 127.0.0.1
+
+Abra http://127.0.0.1:4173/index.html no navegador.

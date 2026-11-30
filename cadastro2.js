@@ -18,6 +18,15 @@ const confirmInput = document.getElementById("confirmInput");
 const termsConsent = document.getElementById("termsConsent");
 const privacyConsent = document.getElementById("privacyConsent");
 
+const today = new Date();
+const localToday = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
+
+birthInput.max = localToday;
+
 function showMessage(message, isError = false) {
     formMessage.textContent = message;
     formMessage.classList.add("show");
