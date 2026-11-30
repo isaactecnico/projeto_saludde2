@@ -102,7 +102,7 @@ form.addEventListener("submit", async (event) => {
             showMessage("Conta criada com sucesso! Redirecionando...");
 
             setTimeout(() => {
-                window.location.href = "index.html";
+                window.location.href = "index.html?v=20261129.1";
             }, 1800);
 
         } else {

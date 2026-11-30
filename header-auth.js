@@ -90,7 +90,7 @@ function redirectRememberedUser(user) {
 
     if (!shouldRedirect) return false;
 
-    window.location.replace("index.html");
+    window.location.replace("index.html?v=20261129.1");
     return true;
 }
 

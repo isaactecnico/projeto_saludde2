@@ -68,7 +68,7 @@ authForm.addEventListener("submit", async (event) => {
         showMessage("Login realizado com sucesso! Redirecionando...");
 
         setTimeout(() => {
-            window.location.href = "index.html";
+            window.location.href = "index.html?v=20261129.1";
         }, 1200);
     } catch (error) {
         showMessage(error.message || "Ocorreu um erro.", true);
