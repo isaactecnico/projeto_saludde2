@@ -42,6 +42,23 @@ export function setRememberSession(remember) {
     localStorage.setItem(REMEMBER_SESSION_KEY, String(remember));
 }
 
+export async function registerUserConsents({
+    termsAccepted,
+    privacyAccepted
+}) {
+    const { error } = await supabase.rpc("registrar_consentimentos", {
+        p_termos_aceitos: termsAccepted,
+        p_privacidade_aceita: privacyAccepted,
+        p_sensitive_health: false
+    });
+
+    if (error) {
+        throw new Error(
+            `Não foi possível registrar os consentimentos: ${error.message}`
+        );
+    }
+}
+
 export async function syncUserProfile(user) {
     if (!user?.id) {
         throw new Error("Não foi possível identificar sua conta para atualizar o perfil.");
@@ -58,16 +75,16 @@ export async function syncUserProfile(user) {
         profile.nascimento = metadata.nascimento;
     }
 
-    if (Object.keys(profile).length === 0) return;
+    if (Object.keys(profile).length > 0) {
+        const { error } = await supabase
+            .from("usuarios")
+            .update(profile)
+            .eq("id", user.id);
 
-    const { error } = await supabase
-        .from("usuarios")
-        .update(profile)
-        .eq("id", user.id);
-
-    if (error) {
-        throw new Error(
-            `Não foi possível atualizar seu perfil no banco de dados: ${error.message}`
-        );
+        if (error) {
+            throw new Error(
+                `Não foi possível atualizar seu perfil no banco de dados: ${error.message}`
+            );
+        }
     }
 }

@@ -4,21 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mapa de Segurança</title>
+    <title>Mapa de Unidades de Saúde</title>
     <link rel="stylesheet" href="mapa.css">
     <link rel="stylesheet" href="header-auth.css">
+    <link rel="stylesheet" href="site-footer.css">
 </head>
 
 <body>
 
     <header>
-        <div class="logo">
+        <a class="logo brand-home" href="index.html" aria-label="Saúde Tiradentes - Página inicial">
             <img class="logo-img" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="Logo Saúde Tiradentes">
             <div>
                 <h2>Saúde Tiradentes</h2>
                 <p>Cuidando da nossa cidade</p>
             </div>
-        </div>
+        </a>
 
         <nav>
             <a href="index.html">Início</a>
@@ -32,14 +33,12 @@
     </header>
 
     <section class="top">
-        <h1>Mapa de <span>Segurança</span></h1>
-        <p>Visualize as áreas monitoradas em tempo real e encontre o posto mais próximo.</p>
+        <h1>Mapa de <span>Saúde</span></h1>
+        <p>Consulte unidades e serviços de saúde em Tiradentes e região.</p>
 
         <div class="search-box">
-            <input type="text" placeholder="Buscar endereço...">
-            <select>
-      <option>Todas as áreas</option>
-    </select>
+            <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=unidades+de+saude+Tiradentes+MG"
+                target="_blank" rel="noopener noreferrer">Buscar unidades no Google Maps</a>
         </div>
     </section>
 
@@ -47,57 +46,49 @@
 
         <!-- MAPA -->
         <div class="map">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18..." loading="lazy">
-    </iframe>
+            <iframe
+                title="Mapa de unidades de saúde em Tiradentes"
+                src="https://maps.google.com/maps?q=unidades%20de%20sa%C3%BAde%20Tiradentes%20MG&amp;output=embed"
+                loading="lazy">
+            </iframe>
 
             <div class="map-badge">
-                <h3>Localização atual</h3>
-                <p>Você está aqui</p>
+                <h3>Tiradentes, MG</h3>
+                <p>Mapa da região</p>
             </div>
         </div>
 
-        <!-- LATERAL -->
         <div class="side">
             <div class="card">
-                <h3>Posto mais próximo</h3>
-
-                <div class="place">
-                    <div class="img"></div>
-                    <div>
-                        <strong>Posto Centro</strong>
-                        <p>Av. Brasil, 1234</p>
-                        <span>Aberto 24h</span>
-                    </div>
-                </div>
-
-                <h4>Serviços</h4>
-                <ul>
-                    <li>Atendimento 24h</li>
-                    <li>Monitoramento</li>
-                    <li>Apoio ao cidadão</li>
-                </ul>
-
-                <button class="btn-primary full">Como chegar</button>
-                <button class="btn-link">Ver todos os postos</button>
-            </div>
-
-            <div class="stats">
-                <div>
-                    <h3>12</h3>
-                    <p>Postos</p>
-                </div>
-                <div>
-                    <h3>358</h3>
-                    <p>Câmeras</p>
-                </div>
-                <div>
-                    <h3>24h</h3>
-                    <p>Monitoramento</p>
-                </div>
+                <h3>Encontre atendimento</h3>
+                <p>
+                    Explore as unidades de saúde próximas pelo mapa. Confirme horários e serviços
+                    diretamente com cada estabelecimento.
+                </p>
+                <a class="btn-primary full"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=unidades+de+saude+Tiradentes+MG"
+                    target="_blank" rel="noopener noreferrer">Abrir busca no Google Maps</a>
             </div>
         </div>
 
     </section>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-brand">
+                <a href="index.html">Saúde Tiradentes</a>
+                <p>Informação e acesso a serviços de saúde.</p>
+            </div>
+            <nav class="site-footer-links" aria-label="Links do rodapé">
+                <a href="termos-privacidade.html#termos">Termos de Uso</a>
+                <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>
+                <a href="index.html">Início</a>
+            </nav>
+        </div>
+        <p class="site-footer-note">
+            Conteúdo informativo. O assistente virtual não substitui profissionais de saúde.
+        </p>
+    </footer>
 
     <script type="module" src="header-auth.js"></script>
 </body>

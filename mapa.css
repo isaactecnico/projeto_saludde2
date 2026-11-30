@@ -323,6 +323,12 @@ nav a:hover {
     margin-bottom: 10px;
 }
 
+.card > p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
 
 /* PLACE */
 

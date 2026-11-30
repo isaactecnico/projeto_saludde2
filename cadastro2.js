@@ -1,5 +1,9 @@
 
-import { supabase, syncUserProfile } from "./supabase.js";
+import {
+    supabase,
+    registerUserConsents,
+    syncUserProfile
+} from "./supabase.js";
 
 const form = document.getElementById("authForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -12,6 +16,8 @@ const addressInput = document.getElementById("addressInput");
 const birthInput = document.getElementById("birthInput");
 const passwordInput = document.getElementById("passwordInput");
 const confirmInput = document.getElementById("confirmInput");
+const termsConsent = document.getElementById("termsConsent");
+const privacyConsent = document.getElementById("privacyConsent");
 
 function showMessage(message, isError = false) {
     formMessage.textContent = message;
@@ -58,6 +64,14 @@ form.addEventListener("submit", async (event) => {
         return;
     }
 
+    if (!termsConsent.checked || !privacyConsent.checked) {
+        showMessage(
+            "Você precisa aceitar os Termos de Uso e confirmar a leitura da Política de Privacidade.",
+            true
+        );
+        return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.textContent = "Criando conta...";
 
@@ -81,6 +95,10 @@ form.addEventListener("submit", async (event) => {
 
         if (data.session) {
             await syncUserProfile(data.user);
+            await registerUserConsents({
+                termsAccepted: termsConsent.checked,
+                privacyAccepted: privacyConsent.checked
+            });
             showMessage("Conta criada com sucesso! Redirecionando...");
 
             setTimeout(() => {

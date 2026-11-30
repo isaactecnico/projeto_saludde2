@@ -6,11 +6,32 @@ const input = document.getElementById("input");
 const sendButton = document.querySelector(".chat-input button");
 const chatForm = document.getElementById("chat-form");
 const conversationList = document.getElementById("conversation-list");
+const chatContainer = document.querySelector(".chat-container");
+const historyToggle = document.getElementById("history-toggle");
+const historyClose = document.getElementById("history-close");
+const historyMediaQuery = window.matchMedia("(max-width: 1000px)");
 
 let isSending = false;
 let conversaId = null;
 let usuarioIdAtual = null;
 let historyRequestId = 0;
+
+function setHistoryOpen(open) {
+    chatContainer.classList.toggle("history-open", open);
+    chatContainer.classList.toggle("history-collapsed", !open);
+    historyToggle.setAttribute("aria-expanded", String(open));
+    historyToggle.textContent = open ? "Fechar histórico" : "Histórico";
+}
+
+historyToggle.addEventListener("click", () => {
+    setHistoryOpen(historyToggle.getAttribute("aria-expanded") !== "true");
+});
+historyClose.addEventListener("click", () => setHistoryOpen(false));
+
+setHistoryOpen(!historyMediaQuery.matches);
+historyMediaQuery.addEventListener("change", event => {
+    setHistoryOpen(!event.matches);
+});
 
 // ==========================================
 // MENSAGENS
@@ -208,6 +229,9 @@ async function abrirConversa(id) {
             button.setAttribute("aria-current", "true");
         }
     });
+    if (historyMediaQuery.matches) {
+        setHistoryOpen(false);
+    }
 
     const usuarioId = usuarioIdAtual;
     const requestId = ++historyRequestId;

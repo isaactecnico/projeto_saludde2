@@ -150,6 +150,17 @@ header .logo p {
     color: #b7cadd;
 }
 
+header .brand-home {
+    color: inherit;
+    text-decoration: none;
+}
+
+header .brand-home:focus-visible {
+    border-radius: 8px;
+    outline: 3px solid #7dd3fc;
+    outline-offset: 4px;
+}
+
 header nav a {
     color: #d7e5f1;
 }

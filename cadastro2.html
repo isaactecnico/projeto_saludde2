@@ -8,13 +8,14 @@
 
     <link rel="stylesheet" href="cadastro2.css">
     <link rel="stylesheet" href="header-auth.css">
+    <link rel="stylesheet" href="site-footer.css">
 </head>
 
 <body>
 
     <header>
 
-        <div class="logo-area">
+        <a class="logo-area brand-home" href="index.html" aria-label="Saúde Tiradentes - Página inicial">
 
             <img class="logo" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="logo">
 
@@ -22,8 +23,7 @@
                 <h2>Saúde Tiradentes</h2>
                 <p>Cuidando da nossa cidade</p>
             </div>
-
-        </div>
+        </a>
 
         <nav>
             <a href="index.html">Início</a>
@@ -47,7 +47,7 @@
             </h1>
 
             <p>
-                Crie sua conta para acessar consultas, exames, medicamentos e serviços da plataforma.
+                Crie sua conta para conversar com o assistente virtual e manter seu histórico de conversas.
             </p>
 
             <div class="info-box">
@@ -118,6 +118,36 @@
                     <input type="password" id="confirmInput" placeholder="Confirmar senha" autocomplete="new-password" minlength="6" required>
                 </div>
 
+                <div class="consent-section">
+                    <p class="consent-reading">
+                        Leia os documentos antes de continuar:
+                    </p>
+                    <div class="consent-document-links">
+                        <a href="termos-privacidade.html#termos" target="_blank" rel="noopener noreferrer">
+                            Ler Termos de Uso
+                        </a>
+                        <a href="termos-privacidade.html#privacidade" target="_blank" rel="noopener noreferrer">
+                            Ler Política de Privacidade
+                        </a>
+                    </div>
+
+                    <label class="consent-option">
+                        <input type="checkbox" id="termsConsent" required>
+                        <span>
+                            <strong>Li e aceito os Termos de Uso.</strong>
+                            <small>Versão 1.0</small>
+                        </span>
+                    </label>
+
+                    <label class="consent-option">
+                        <input type="checkbox" id="privacyConsent" required>
+                        <span>
+                            <strong>Li e estou ciente da Política de Privacidade.</strong>
+                            <small>Versão 1.0</small>
+                        </span>
+                    </label>
+                </div>
+
                 <div id="formMessage" class="form-message" aria-live="polite"></div>
 
                 <button type="submit" class="btn-entrar" id="submitBtn">
@@ -136,6 +166,23 @@
         </div>
 
     </section>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-brand">
+                <a href="index.html">Saúde Tiradentes</a>
+                <p>Informação e acesso a serviços de saúde.</p>
+            </div>
+            <nav class="site-footer-links" aria-label="Links do rodapé">
+                <a href="termos-privacidade.html#termos">Termos de Uso</a>
+                <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>
+                <a href="index.html">Início</a>
+            </nav>
+        </div>
+        <p class="site-footer-note">
+            Conteúdo informativo. O assistente virtual não substitui profissionais de saúde.
+        </p>
+    </footer>
 
     <script type="module" src="cadastro2.js"></script>
     <script type="module" src="header-auth.js"></script>

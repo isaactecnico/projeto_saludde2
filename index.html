@@ -5,15 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saúde Tiradentes</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Orientação inicial em saúde e informações para encontrar atendimento em Tiradentes.">
+    <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="header-auth.css">
+    <link rel="stylesheet" href="site-footer.css">
 </head>
 
 <body>
 
     <header>
 
-        <div class="logo-area">
+        <a class="logo-area brand-home" href="index.html" aria-label="Saúde Tiradentes - Página inicial">
 
             <img class="logo" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="logo">
 
@@ -21,14 +23,14 @@
                 <h2>Saúde Tiradentes</h2>
                 <p>Cuidando da nossa cidade</p>
             </div>
+        </a>
 
-        </div>
-
-        <nav>
+        <nav aria-label="Navegação principal">
             <a href="index.html" class="active">Início</a>
             <a href="chat.html">Chat</a>
             <a href="mapa.html">Mapa</a>
-
+            <a href="#plataforma">A plataforma</a>
+            <a href="#como-funciona">Como funciona</a>
         </nav>
 
         <div class="header-buttons auth-actions" data-auth-controls>
@@ -37,252 +39,209 @@
 
     </header>
 
-    <section class="hero">
-
-        <div class="hero-text">
-
-            <h1>
-                Saúde que
-                <span>cuida de você</span>, saúde que cuida da nossa cidade.
-            </h1>
-
-            <p>
-                O portal Saúde Tiradentes conecta você aos serviços de saúde da cidade com praticidade, informação e acolhimento.
-            </p>
-
-            <div class="hero-buttons">
-
-                <button class="btn-primary">
-                    Acessar Serviços
-                </button>
-
-                <button class="btn-outline">
-                    Ver no mapa
-                </button>
-
-            </div>
-
-        </div>
-
-        <div class="hero-image">
-
-            <img src="img/img_png-saude.png" alt="Saúde">
-
-        </div>
-
-    </section>
-
-    <section class="acesso">
-
-        <div class="acesso-title">
-
-            <h1>Acesso <span>rápido</span></h1>
-
-            <p>
-                Encontre o que você precisa rapidamente.
-            </p>
-
-        </div>
-
-        <div class="cards">
-
-            <div class="card">
-                <img src="img/user-round.png" alt="">
-
-                <h2>Sua conta</h2>
-
-                <p>
-                    Acesse seus serviços de saúde com praticidade.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <img src="img/message-circle.png" alt="">
-
-                <h2>Chat Saúde</h2>
-
-                <p>
-                    Converse com profissionais de saúde.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <img src="img/heart-handshake.png" alt="">
-
-                <h2>Serviços</h2>
-
-                <p>
-                    Consultas, exames e informações.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <img src="img/map-pin.png" alt="">
-
-                <h2>Mapa</h2>
-
-                <p>
-                    Encontre unidades próximas.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <section class="services">
-
-        <h1>Serviços de <span>Saúde</span></h1>
-
-        <div class="services-grid">
-
-            <div class="service-card">
-
-                <h2>Agendamentos</h2>
-
-                <p>
-                    Agende consultas online.
-                </p>
-
-            </div>
-
-            <div class="service-card">
-
-                <h2>Exames</h2>
-
-                <p>
-                    Consulte resultados de exames.
-                </p>
-
-            </div>
-
-            <div class="service-card">
-
-                <h2>Medicamentos</h2>
-
-                <p>
-                    Veja disponibilidade de remédios.
-                </p>
-
-            </div>
-
-            <div class="service-card">
-
-                <h2>Vacinação</h2>
-
-                <p>
-                    Confira campanhas e locais.
-                </p>
-
-            </div>
-
-            <div class="service-card">
-
-                <h2>Informações</h2>
-
-                <p>
-                    Notícias e avisos importantes.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <section class="chat-mapa">
-
-        <div class="chat-box">
-
-            <h1>Chat Saúde</h1>
-
-            <div class="mensagem bot">
-                Olá! Como posso ajudar?
-            </div>
-
-            <div class="mensagem user">
-                Quero encontrar uma UBS próxima.
-            </div>
-
-        </div>
-
-        <div class="mapa-box">
-
-            <h1>Mapa da Saúde</h1>
-
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d236224.07204520752!2d-44.2655226!3d-21.1104366" allowfullscreen loading="lazy">
-            </iframe>
-
-        </div>
-        <section class="cta">
-            <div class="cta-box">
-                <h1>
-                    Acesse os serviços de saúde de Tiradentes.
-                </h1>
-
-                <p class="cta-register">
-                    Não tem uma conta?
-                    <a href="cadastro2.html">Crie uma agora!</a>
-                </p>
+    <main class="home-main">
+        <section class="home-hero">
+            <div class="home-container home-hero-grid">
+                <div class="home-hero-copy">
+                    <p class="home-eyebrow">Saúde e bem-estar · Tiradentes</p>
+                    <h1>Informação inicial em saúde, <span>mais acessível.</span></h1>
+                    <p class="home-lead">
+                        Encontre informações iniciais sobre saúde, converse com nosso assistente virtual
+                        e descubra caminhos para buscar atendimento presencial.
+                    </p>
+                    <div class="home-actions">
+                        <a class="home-button home-button-primary" href="cadastro2.html"
+                            data-authenticated-href="chat.html" data-authenticated-label="Conhecer o Chat">Conhecer o Chat</a>
+                        <a class="home-button home-button-secondary" href="#plataforma">Saiba como funciona</a>
+                    </div>
+                    <p class="home-hero-note">
+                        A inteligência artificial não diagnostica e não substitui profissionais de saúde.
+                    </p>
+                </div>
+
+                <div class="home-hero-art">
+                    <img src="img/img_png-saude.png" alt="Ilustração com símbolos de cuidado e saúde">
+                    <div class="home-art-caption">
+                        <span class="home-status-dot" aria-hidden="true"></span>
+                        Informação para ajudar no próximo passo
+                    </div>
+                </div>
             </div>
         </section>
 
-    <footer>
-
-        <div class="footer-grid">
-
-            <div>
-
-                <h2>Saúde Tiradentes</h2>
-
-                <p>
-                    Portal oficial de saúde da cidade.
-                </p>
-
+        <section class="home-section home-intro" id="plataforma">
+            <div class="home-container home-intro-grid">
+                <div>
+                    <p class="home-eyebrow">A plataforma</p>
+                    <h2>Um primeiro caminho quando surgem dúvidas sobre saúde.</h2>
+                </div>
+                <div class="home-intro-copy">
+                    <p>
+                        Para quem tem dúvidas sobre a própria saúde, reunimos informações iniciais,
+                        uma conversa simples e recursos que ajudam na busca por atendimento.
+                    </p>
+                    <p>
+                        O Saúde Tiradentes oferece apoio informativo. A avaliação e o cuidado devem
+                        sempre ser realizados por profissionais de saúde.
+                    </p>
+                </div>
             </div>
+        </section>
 
-            <div>
+        <section class="home-section home-features" id="recursos">
+            <div class="home-container">
+                <div class="home-section-heading">
+                    <p class="home-eyebrow">Recursos</p>
+                    <h2>Recursos para informar e facilitar o acesso.</h2>
+                    <p>Informações e ferramentas para ajudar você a encontrar os próximos passos.</p>
+                </div>
 
-                <h2>Navegação</h2>
+                <div class="home-feature-grid">
+                    <article class="home-feature-card">
+                        <div class="home-feature-icon">
+                            <img src="img/message-circle.png" alt="">
+                        </div>
+                        <p class="home-feature-label">Assistente virtual</p>
+                        <h3>Conversa inicial</h3>
+                        <p>
+                            Relate o que está sentindo com suas próprias palavras e receba informações
+                            gerais geradas por inteligência artificial.
+                        </p>
+                        <a href="chat.html">Conhecer o chat <span aria-hidden="true">→</span></a>
+                    </article>
 
-                <p>Início</p>
-                <p>Saúde</p>
-                <p>Mapa</p>
-                <p>Acesso à conta</p>
+                    <article class="home-feature-card">
+                        <div class="home-feature-icon">
+                            <img src="img/user-round.png" alt="">
+                        </div>
+                        <p class="home-feature-label">Conta pessoal</p>
+                        <h3>Histórico de conversas</h3>
+                        <p>
+                            Consulte conversas anteriores e retome seu atendimento sempre que precisar.
+                        </p>
+                        <a href="cadastro2.html">Criar uma conta <span aria-hidden="true">→</span></a>
+                    </article>
 
+                    <article class="home-feature-card">
+                        <div class="home-feature-icon">
+                            <img src="img/map-pin.png" alt="">
+                        </div>
+                        <p class="home-feature-label">Atendimento presencial</p>
+                        <h3>Unidades de saúde</h3>
+                        <p>
+                            Consulte o mapa para encontrar unidades de saúde e informações de atendimento.
+                        </p>
+                        <span class="home-feature-note">Informações em atualização</span>
+                    </article>
+
+                    <article class="home-feature-card">
+                        <div class="home-feature-icon">
+                            <img src="img/heart-handshake.png" alt="">
+                        </div>
+                        <p class="home-feature-label">Cuidado responsável</p>
+                        <h3>Informação confiável</h3>
+                        <p>
+                            As orientações são informativas e podem incluir fontes de referência para
+                            você consultar.
+                        </p>
+                        <span class="home-feature-note">As respostas não substituem avaliação profissional</span>
+                    </article>
+                </div>
             </div>
+        </section>
 
-            <div>
-
-                <h2>Serviços</h2>
-
-                <p>Exames</p>
-                <p>Vacinação</p>
-                <p>Medicamentos</p>
-
+        <section class="home-section home-steps" id="como-funciona">
+            <div class="home-container home-steps-grid">
+                <div class="home-section-heading">
+                    <p class="home-eyebrow">Como funciona</p>
+                    <h2>Da dúvida a um próximo passo possível.</h2>
+                    <p>
+                        Acesse sua conta, converse com o assistente e consulte informações para decidir
+                        seu próximo passo.
+                    </p>
+                </div>
+                <ol class="home-step-list">
+                    <li>
+                        <span>01</span>
+                        <div>
+                            <h3>Acesse sua conta</h3>
+                            <p>Entre na plataforma para usar a área de conversa.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>02</span>
+                        <div>
+                            <h3>Conte o que está sentindo</h3>
+                            <p>Descreva os sintomas com suas próprias palavras.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>03</span>
+                        <div>
+                            <h3>Converse e receba informação inicial</h3>
+                            <p>A IA pode pedir detalhes, como duração e intensidade, para contextualizar a resposta.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>04</span>
+                        <div>
+                            <h3>Consulte o histórico e procure atendimento</h3>
+                            <p>Use a informação com cautela e busque um profissional quando necessário.</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
+        </section>
 
-            <div>
-
-                <h2>Contato</h2>
-
-                <p>(11) 99999-9999</p>
-
-                <p>
-                    saude@tiradentes.com
-                </p>
-
+        <section class="home-responsibility">
+            <div class="home-container home-responsibility-grid">
+                <div>
+                    <p class="home-eyebrow">Cuidado e responsabilidade</p>
+                    <h2>Tecnologia como apoio. O cuidado profissional vem primeiro.</h2>
+                </div>
+                <div>
+                    <p>
+                        Respostas de inteligência artificial podem conter erros e não confirmam doenças
+                        nem prescrevem medicamentos. Em uma emergência, procure atendimento imediato ou
+                        ligue para o SAMU pelo <strong>192</strong>.
+                    </p>
+                    <p class="home-privacy-note">
+                        A privacidade e a proteção dos seus dados são importantes. Consulte nossa Política
+                        de Privacidade para saber como as informações são tratadas.
+                    </p>
+                    <a href="termos-privacidade.html#privacidade">Leia como os dados são tratados</a>
+                </div>
             </div>
+        </section>
 
+        <section class="home-cta">
+            <div class="home-container home-cta-panel">
+                <div>
+                    <p class="home-eyebrow">Saúde Tiradentes</p>
+                    <h2>Informar, orientar e facilitar a busca por atendimento.</h2>
+                    <p>Encontre informações de saúde e inicie uma conversa com nosso assistente virtual.</p>
+                </div>
+                <a class="home-button home-button-light" href="cadastro2.html"
+                    data-authenticated-href="chat.html" data-authenticated-label="Acessar o Chat">Acessar o Chat</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-brand">
+                <a href="index.html">Saúde Tiradentes</a>
+                <p>Informação e acesso a serviços de saúde.</p>
+            </div>
+            <nav class="site-footer-links" aria-label="Links do rodapé">
+                <a href="termos-privacidade.html#termos">Termos de Uso</a>
+                <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>
+                <a href="cadastro.html">Entrar</a>
+            </nav>
         </div>
-
+        <p class="site-footer-note">
+            Conteúdo informativo. O assistente virtual não substitui profissionais de saúde.
+        </p>
     </footer>
 
     <script type="module" src="header-auth.js"></script>

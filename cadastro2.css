@@ -366,6 +366,80 @@ nav a:hover::after {
     color-scheme: light;
 }
 
+.consent-section {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.consent-reading {
+    color: #4b5563;
+    font-size: 0.88rem;
+}
+
+.consent-document-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.consent-document-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.consent-document-links a:hover {
+    background: #dbeafe;
+    transform: translateY(-1px);
+}
+
+.consent-option {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #ffffff;
+    text-align: left;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.consent-option input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #2563EB;
+}
+
+.consent-option strong,
+.consent-option small {
+    display: block;
+}
+
+.consent-option strong {
+    font-size: 0.88rem;
+    color: #1f2937;
+}
+
+.consent-option small {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: #6b7280;
+}
+
 
 /* BOTÃO */
 
@@ -599,16 +673,33 @@ header,
 
 @media (max-width: 480px) {
     .login-section {
+        min-height: auto;
         padding: 165px 4% 36px;
+        gap: 24px;
     }
 
     .login-box {
-        padding: 26px 18px;
+        padding: 24px 18px 22px;
         border-radius: 20px;
+        border-color: #e2e8f0;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
     }
 
     .login-box h1 {
         font-size: clamp(22px, 7vw, 28px);
+    }
+
+    .login-box .register {
+        margin-top: 14px;
+        line-height: 1.55;
+    }
+
+    .consent-section {
+        gap: 8px;
+    }
+
+    .consent-option {
+        padding: 10px;
     }
 
     .input-box input {

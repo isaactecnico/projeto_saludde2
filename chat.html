@@ -8,21 +8,22 @@
 
     <link rel="stylesheet" href="chat.css">
     <link rel="stylesheet" href="header-auth.css">
+    <link rel="stylesheet" href="site-footer.css">
 </head>
 
 <body>
 
     <header>
 
-        <div class="logo-area">
+        <a class="logo-area brand-home" href="index.html" aria-label="Saúde Tiradentes - Página inicial">
             <img class="logo" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="logo">
             <div>
                 <h2>Saúde Tiradentes</h2>
                 <p>Chat de Atendimento</p>
             </div>
-        </div>
+        </a>
 
-        <nav>
+        <nav aria-label="Navegação principal">
             <a href="index.html">Início</a>
             <a href="mapa.html">Mapa</a>
         </nav>
@@ -42,7 +43,10 @@
                     <p class="eyebrow">SEU ESPAÇO</p>
                     <h1>Conversas</h1>
                 </div>
-                <button type="button" aria-label="Iniciar nova conversa" onclick="novaConversa()">+</button>
+                <div class="sidebar-actions">
+                    <button type="button" aria-label="Iniciar nova conversa" onclick="novaConversa()">+</button>
+                    <button class="history-close" id="history-close" type="button" aria-label="Fechar histórico">×</button>
+                </div>
             </div>
 
             <p class="history-label">HISTÓRICO</p>
@@ -52,6 +56,10 @@
             <div class="sidebar-footer">
                 <p>Unidade de saúde <span>Seg–Sex · 07h às 17h</span></p>
                 <p>Emergência SAMU <span>192</span></p>
+                <nav class="chat-legal-links" aria-label="Documentos legais">
+                    <a href="termos-privacidade.html#termos" target="_blank" rel="noopener noreferrer">Termos de Uso</a>
+                    <a href="termos-privacidade.html#privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+                </nav>
             </div>
 
         </aside>
@@ -66,6 +74,13 @@
                         <span><i aria-hidden="true"></i> Atendimento de saúde</span>
                     </div>
                 </div>
+                <button
+                    class="history-toggle"
+                    id="history-toggle"
+                    type="button"
+                    aria-controls="conversation-list"
+                    aria-expanded="true"
+                >Fechar histórico</button>
             </div>
 
             <!-- MENSAGENS -->

@@ -125,10 +125,31 @@ const registrationOptions = Array.from(
         "/cadastro2.html"
     );
 });
+const registrationOptionDefaults = new Map(
+    registrationOptions.map((option) => [
+        option,
+        {
+            href: option.getAttribute("href"),
+            label: option.textContent
+        }
+    ])
+);
 let receivedAuthEvent = false;
 
 function updateRegistrationOptions(user) {
     registrationOptions.forEach((link) => {
+        const defaults = registrationOptionDefaults.get(link);
+        const authenticatedHref = link.dataset.authenticatedHref;
+
+        if (user && authenticatedHref) {
+            link.href = authenticatedHref;
+            link.textContent = link.dataset.authenticatedLabel || defaults.label;
+            link.hidden = false;
+            return;
+        }
+
+        link.href = defaults.href;
+        link.textContent = defaults.label;
         link.hidden = Boolean(user);
     });
 }

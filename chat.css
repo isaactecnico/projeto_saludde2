@@ -478,6 +478,12 @@ header {
     margin: 0 4px 26px;
 }
 
+.sidebar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .sidebar-top h1 {
     margin-top: 4px;
     color: var(--chat-ink);
@@ -508,6 +514,21 @@ header {
 .sidebar-top button:hover {
     transform: translateY(-1px);
     background: #d8edf5;
+}
+
+.sidebar-top .history-close {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #d5e5ec;
+    background: #ffffff;
+    color: #607584;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.sidebar-top .history-close:hover {
+    background: #eef6f9;
+    color: #075f80;
 }
 
 .history-label {
@@ -749,11 +770,56 @@ header {
     }
 
     header {
-        height: 68px;
+        display: grid;
+        height: 100px;
+        grid-template-areas:
+            "brand auth"
+            "nav nav";
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        align-content: center;
+        row-gap: 6px;
+        column-gap: 8px;
+        padding: 8px 16px;
+    }
+
+    header .logo-area {
+        grid-area: brand;
+        min-width: 0;
+    }
+
+    header .logo-area > div {
+        min-width: 0;
+    }
+
+    header .logo-area h2 {
+        overflow: hidden;
+        font-size: 14px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    header .logo-area p {
+        overflow: hidden;
+        font-size: 10px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    header .auth-actions {
+        grid-area: auth;
+        justify-self: end;
     }
 
     header nav {
-        display: none;
+        grid-area: nav;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    header nav a {
+        font-size: 11px;
     }
 
     .logo {
@@ -766,9 +832,9 @@ header {
     }
 
     .chat-container {
-        height: calc(100vh - 68px);
-        height: calc(100dvh - 68px);
-        margin-top: 68px;
+        height: calc(100vh - 100px);
+        height: calc(100dvh - 100px);
+        margin-top: 100px;
         padding: 10px;
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 142px minmax(0, 1fr);
@@ -893,6 +959,45 @@ header,
     width: 100%;
 }
 
+.chat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.history-toggle {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #d5e5ec;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #075f80;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.history-toggle:hover {
+    background: #eef6f9;
+}
+
+.history-toggle:focus-visible,
+.conversation-item:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.chat-container.history-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.chat-container.history-collapsed .sidebar {
+    display: none;
+}
+
 @media (max-width: 900px) {
     header {
         gap: 12px;
@@ -980,5 +1085,42 @@ header,
 
     .chat-top {
         padding: 8px 12px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .chat-container,
+    .chat-container.history-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .chat-container .sidebar {
+        display: none;
+    }
+
+    .chat-container.history-open .sidebar {
+        display: flex;
+        position: fixed;
+        z-index: 20;
+        top: 86px;
+        right: 12px;
+        left: 12px;
+        max-height: calc(100vh - 100px);
+        max-height: calc(100dvh - 100px);
+        border-radius: 14px;
+        box-shadow: 0 16px 40px rgba(27, 57, 78, 0.2);
+    }
+
+    .chat-container.history-open .sidebar-footer {
+        display: none;
+    }
+}
+
+@media (max-width: 680px) {
+    .chat-container.history-open .sidebar {
+        top: 110px;
+        max-height: calc(100vh - 124px);
+        max-height: calc(100dvh - 124px);
     }
 }
