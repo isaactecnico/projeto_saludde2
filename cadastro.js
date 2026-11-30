@@ -6,7 +6,6 @@ import {
     syncUserProfile
 } from "./supabase.js";
 
-// Animação do título
 const texto = "Bem-vindo de volta! Saúde Tiradentes";
 const el = document.getElementById("texto");
 
@@ -22,7 +21,6 @@ function digitar() {
 
 if (el) digitar();
 
-// Elementos do formulário
 const emailInput = document.getElementById("emailInput");
 const passwordInput = document.getElementById("passwordInput");
 const rememberInput = document.getElementById("rememberInput");
@@ -41,7 +39,6 @@ function showMessage(message, error = false) {
     formMessage.style.color = error ? "#dc2626" : "#0f766e";
 }
 
-// Enviar formulário ao Supabase
 authForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 

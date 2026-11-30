@@ -12,7 +12,6 @@ const formMessage = document.getElementById("formMessage");
 const nameInput = document.getElementById("nameInput");
 const emailInput = document.getElementById("emailInput");
 const phoneInput = document.getElementById("phoneInput");
-const addressInput = document.getElementById("addressInput");
 const birthInput = document.getElementById("birthInput");
 const passwordInput = document.getElementById("passwordInput");
 const confirmInput = document.getElementById("confirmInput");
@@ -31,7 +30,6 @@ form.addEventListener("submit", async (event) => {
     const nome = nameInput.value.trim();
     const email = emailInput.value.trim();
     const telefone = phoneInput.value.trim();
-    const endereco = addressInput.value.trim();
     const nascimento = birthInput.value;
     const senha = passwordInput.value;
     const confirmacao = confirmInput.value;
@@ -40,7 +38,6 @@ form.addEventListener("submit", async (event) => {
         !nome ||
         !email ||
         !telefone ||
-        !endereco ||
         !nascimento ||
         !senha ||
         !confirmacao
@@ -83,7 +80,6 @@ form.addEventListener("submit", async (event) => {
                 data: {
                     nome,
                     telefone,
-                    endereco,
                     nascimento
                 }
             }

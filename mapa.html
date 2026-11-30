@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mapa de Unidades de Saúde</title>
-    <link rel="stylesheet" href="mapa.css?v=20261129.1">
+    <meta name="description" content="Encontre unidades básicas de saúde, postos de saúde e hospitais próximos em Cidade Tiradentes.">
+    <title>Mapa de Unidades de Saúde | Saúde Tiradentes</title>
+    <link rel="stylesheet" href="mapa.css?v=20261130.3">
     <link rel="stylesheet" href="header-auth.css?v=20261129.1">
     <link rel="stylesheet" href="site-footer.css?v=20261129.1">
 </head>
@@ -22,7 +24,6 @@
         </a>
 
         <nav>
-            <a href="index.html?v=20261129.1">Início</a>
             <a href="chat.html">Chat</a>
             <a href="mapa.html" class="active">Mapa</a>
         </nav>
@@ -34,40 +35,100 @@
 
     <section class="top">
         <h1>Mapa de <span>Saúde</span></h1>
-        <p>Consulte unidades e serviços de saúde em Tiradentes e região.</p>
+        <p>Encontre UBS, postos de saúde e hospitais em Cidade Tiradentes, São Paulo.</p>
 
         <div class="search-box">
-            <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=unidades+de+saude+Tiradentes+MG"
-                target="_blank" rel="noopener noreferrer">Buscar unidades no Google Maps</a>
+            <label for="health-service-filter">Filtrar por tipo de atendimento</label>
+
+            <select id="health-service-filter">
+                <option value="ubs" selected>UBS</option>
+                <option value="postos">Postos de saúde</option>
+                <option value="hospitais">Hospitais</option>
+                <option value="all">Todos os serviços</option>
+            </select>
+
+            <a class="btn-primary" data-map-search
+                href="https://www.google.com/maps/search/?api=1&amp;query=UBS+em+Cidade+Tiradentes%2C+S%C3%A3o+Paulo%2C+SP"
+                target="_blank" rel="noopener noreferrer">
+                Buscar seleção no Google Maps
+            </a>
         </div>
+
+        <form class="nearest-search" id="nearest-search-form" method="post">
+            <label for="nearest-address">Seu endereço</label>
+
+            <input
+                id="nearest-address"
+                type="text"
+                autocomplete="street-address"
+                placeholder="Rua, número, bairro e cidade"
+                required
+                minlength="5"
+                maxlength="250">
+
+            <label class="location-consent">
+                <input id="location-consent" type="checkbox" required>
+
+                <span>
+                    Concordo que o endereço informado seja enviado ao OpenStreetMap
+                    Nominatim para localizar suas coordenadas, que serão utilizadas
+                    pelo Overpass API para procurar unidades de saúde próximas.
+                    O endereço não será enviado ao Gemini nem armazenado pelo
+                    Saúde Tiradentes nessa busca.
+                </span>
+            </label>
+
+            <button class="btn-primary nearest-submit" id="nearest-search-button" type="submit">
+                Encontrar a unidade mais próxima
+            </button>
+
+            <p class="nearest-search-note">
+                A busca exige entrar na sua conta. O endereço não será salvo pelo
+                Saúde Tiradentes. Consulte a
+                <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>.
+                Dados ©
+                <a href="https://www.openstreetmap.org/copyright"
+                    target="_blank" rel="noopener noreferrer">
+                    OpenStreetMap contributors
+                </a>.
+            </p>
+        </form>
+
+        <p class="nearest-search-status" id="nearest-search-status" role="status" aria-live="polite"></p>
+
+        <div class="nearest-search-result" id="nearest-search-result" aria-live="polite"></div>
     </section>
 
     <section class="main">
 
-        <!-- MAPA -->
         <div class="map">
             <iframe
-                title="Mapa de unidades de saúde em Tiradentes"
-                src="https://maps.google.com/maps?q=unidades%20de%20sa%C3%BAde%20Tiradentes%20MG&amp;output=embed"
+                id="health-map"
+                title="Mapa de unidades de saúde em Cidade Tiradentes, São Paulo"
+                src="https://maps.google.com/maps?q=UBS%20em%20Cidade%20Tiradentes%2C%20S%C3%A3o%20Paulo%2C%20SP&ll=-23.5846%2C-46.4074&z=14&output=embed"
                 loading="lazy">
             </iframe>
 
             <div class="map-badge">
-                <h3>Tiradentes, MG</h3>
-                <p>Mapa da região</p>
+                <h3>Cidade Tiradentes, SP</h3>
+                <p>Unidades de saúde próximas</p>
             </div>
         </div>
 
         <div class="side">
             <div class="card">
                 <h3>Encontre atendimento</h3>
+
                 <p>
-                    Explore as unidades de saúde próximas pelo mapa. Confirme horários e serviços
-                    diretamente com cada estabelecimento.
+                    Filtre UBS, postos de saúde ou hospitais e confirme horários
+                    e serviços diretamente com cada estabelecimento.
                 </p>
-                <a class="btn-primary full"
-                    href="https://www.google.com/maps/search/?api=1&amp;query=unidades+de+saude+Tiradentes+MG"
-                    target="_blank" rel="noopener noreferrer">Abrir busca no Google Maps</a>
+
+                <a class="btn-primary full" data-map-search
+                    href="https://www.google.com/maps/search/?api=1&amp;query=UBS+em+Cidade+Tiradentes%2C+S%C3%A3o+Paulo%2C+SP"
+                    target="_blank" rel="noopener noreferrer">
+                    Abrir busca no Google Maps
+                </a>
             </div>
         </div>
 
@@ -79,18 +140,21 @@
                 <a href="index.html?v=20261129.1">Saúde Tiradentes</a>
                 <p>Informação e acesso a serviços de saúde.</p>
             </div>
+
             <nav class="site-footer-links" aria-label="Links do rodapé">
                 <a href="termos-privacidade.html#termos">Termos de Uso</a>
                 <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>
-                <a href="index.html?v=20261129.1">Início</a>
             </nav>
         </div>
+
         <p class="site-footer-note">
             Conteúdo informativo. O assistente virtual não substitui profissionais de saúde.
         </p>
     </footer>
 
     <script type="module" src="header-auth.js?v=20261129.1"></script>
+    <script type="module" src="mapa.js?v=20261130.3"></script>
+
 </body>
 
 </html>

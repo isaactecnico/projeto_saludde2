@@ -84,7 +84,40 @@ header nav a:hover {
 }
 
 .legal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
     margin-bottom: 28px;
+}
+
+.legal-heading-copy {
+    flex: 1;
+}
+
+.legal-heart {
+    width: 112px;
+    height: 112px;
+    flex: 0 0 auto;
+    object-fit: contain;
+    transform-origin: center;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    15% {
+        transform: scale(1.07);
+    }
+    30% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.04);
+    }
 }
 
 .legal-eyebrow {
@@ -103,7 +136,7 @@ header nav a:hover {
     line-height: 1.1;
 }
 
-.legal-heading > p:last-child {
+.legal-heading-copy > p:last-child {
     max-width: 700px;
     margin-top: 14px;
     color: var(--legal-muted);
@@ -179,21 +212,6 @@ header nav a:hover {
     text-underline-offset: 3px;
 }
 
-.legal-back {
-    display: inline-flex;
-    margin-top: 24px;
-    padding: 11px 16px;
-    border-radius: 10px;
-    background: #e8f5fb;
-    color: #075985;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.legal-back:hover {
-    background: #d6edf8;
-}
-
 @media (max-width: 640px) {
     html {
         scroll-padding-top: 130px;
@@ -207,7 +225,10 @@ header nav a:hover {
     }
 
     header nav {
-        display: none;
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
     }
 
     header .logo {
@@ -225,5 +246,20 @@ header nav a:hover {
 
     .legal-document {
         border-radius: 15px;
+    }
+
+    .legal-heading {
+        gap: 14px;
+    }
+
+    .legal-heart {
+        width: 68px;
+        height: 68px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .legal-heart {
+        animation: none;
     }
 }

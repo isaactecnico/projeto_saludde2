@@ -163,18 +163,12 @@ nav a:hover::after {
     transform: translateY(-3px);
 }
 
-
-/* ================= LAYOUT ================= */
-
 .chat-container {
     display: grid;
     grid-template-columns: 260px 1fr 260px;
     gap: 20px;
     padding: 100px 8% 30px;
 }
-
-
-/* ================= SIDEBAR ================= */
 
 .sidebar {
     background: #f9fafb;
@@ -217,9 +211,6 @@ nav a:hover::after {
     border-left: 3px solid #2563EB;
 }
 
-
-/* ================= CHAT ================= */
-
 .chat-area {
     background: #f9fafb;
     border-radius: 25px;
@@ -240,7 +231,7 @@ nav a:hover::after {
     height: 45px;
     object-fit: contain;
     border-radius: 8px;
-    /* opcional: deixa mais suave */
+
     transition: .3s;
 }
 
@@ -260,9 +251,6 @@ nav a:hover::after {
 .chat-top span {
     color: #22c55e;
 }
-
-
-/* ================= MESSAGES ================= */
 
 .messages {
     flex: 1;
@@ -290,9 +278,6 @@ nav a:hover::after {
     align-self: flex-end;
 }
 
-
-/* ================= QUICK BUTTONS ================= */
-
 .quick-buttons {
     display: flex;
     gap: 10px;
@@ -314,9 +299,6 @@ nav a:hover::after {
     background: #2563EB;
     transform: translateY(-3px);
 }
-
-
-/* ================= INPUT ================= */
 
 .chat-input {
     display: flex;
@@ -347,9 +329,6 @@ nav a:hover::after {
     transform: scale(1.1);
 }
 
-
-/* ================= INFO PANEL ================= */
-
 .info-panel {
     background: #f9fafb;
     backdrop-filter: blur(12px);
@@ -371,9 +350,6 @@ nav a:hover::after {
     background: rgba(37, 99, 235, 0.2);
 }
 
-
-/* ================= RESPONSIVO ================= */
-
 @media(max-width: 1000px) {
     .chat-container {
         grid-template-columns: 1fr;
@@ -383,11 +359,6 @@ nav a:hover::after {
         display: none;
     }
 }
-
-
-/* ==========================================
-   FONTES CONSULTADAS PELA IA
-========================================== */
 
 .fontes-resposta {
     margin-top: 14px;
@@ -421,7 +392,6 @@ nav a:hover::after {
     color: #145477;
 }
 
-/* Layout e interações da experiência de chat */
 :root {
     color-scheme: light;
     --chat-ink: #172b3a;

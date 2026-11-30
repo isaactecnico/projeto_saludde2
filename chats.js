@@ -33,10 +33,6 @@ historyMediaQuery.addEventListener("change", event => {
     setHistoryOpen(!event.matches);
 });
 
-// ==========================================
-// MENSAGENS
-// ==========================================
-
 function addMessage(text, type) {
     const message = document.createElement("div");
 
@@ -48,10 +44,6 @@ function addMessage(text, type) {
 
     return message;
 }
-
-// ==========================================
-// FONTES CONSULTADAS
-// ==========================================
 
 function addSources(fontes, messageElement) {
     if (!Array.isArray(fontes) || fontes.length === 0) {
@@ -107,10 +99,6 @@ function addSources(fontes, messageElement) {
 
     messages.scrollTop = messages.scrollHeight;
 }
-
-// ==========================================
-// IDENTIFICAR CONVERSA DO USUÁRIO
-// ==========================================
 
 function carregarConversa(usuarioId) {
     if (usuarioIdAtual === usuarioId && conversaId) {
@@ -289,10 +277,6 @@ async function tratarSessao(session) {
     await carregarHistorico(usuario.id);
 }
 
-// ==========================================
-// ENVIAR MENSAGEM
-// ==========================================
-
 async function send() {
     const texto = input.value.trim();
 
@@ -307,7 +291,6 @@ async function send() {
     let thinkingMessage;
 
     try {
-        // VERIFICAR SESSÃO
 
         const {
             data: sessionData,
@@ -331,8 +314,6 @@ async function send() {
 
         carregarConversa(usuarioId);
 
-        // EXIBIR MENSAGEM DO USUÁRIO
-
         addMessage(`👤 ${texto}`, "user");
 
         input.value = "";
@@ -342,14 +323,10 @@ async function send() {
             "bot"
         );
 
-        // PREPARAR REQUISIÇÃO
-
         const corpo = {
             mensagem: texto,
             ...(conversaId ? { conversa_id: conversaId } : {})
         };
-
-        // CHAMAR EDGE FUNCTION
 
         const { data, error } =
             await supabase.functions.invoke("chat-ia", {
@@ -438,14 +415,10 @@ async function send() {
             throw new Error(data.error);
         }
 
-        // SALVAR IDENTIFICADOR DA CONVERSA
-
         if (data?.conversa_id) {
             salvarConversa(data.conversa_id);
             await carregarHistorico(usuarioId);
         }
-
-        // VALIDAR RESPOSTA
 
         if (
             typeof data?.resposta !== "string" ||
@@ -456,21 +429,15 @@ async function send() {
             );
         }
 
-        // EXIBIR RESPOSTA
-
         const respostaElement = addMessage(
             `🤖 ${data.resposta}`,
             "bot"
         );
 
-        // EXIBIR FONTES
-
         addSources(
             data.fontes,
             respostaElement
         );
-
-        // AVISAR SOBRE FALHA NO REGISTRO
 
         if (data.registro_avaliacao === false) {
             console.warn(
@@ -509,10 +476,6 @@ async function send() {
     }
 }
 
-// ==========================================
-// NOVA CONVERSA
-// ==========================================
-
 function novaConversa() {
     if (isSending) return;
 
@@ -543,10 +506,6 @@ function novaConversa() {
     );
 }
 
-// ==========================================
-// PERGUNTAS RÁPIDAS
-// ==========================================
-
 function quick(tipo) {
     const perguntas = {
         consulta: "Como faço para marcar uma consulta?",
@@ -564,10 +523,6 @@ function quick(tipo) {
 
     send();
 }
-
-// ==========================================
-// DISPONIBILIZAR FUNÇÕES NO HTML
-// ==========================================
 
 window.send = send;
 window.quick = quick;

@@ -160,8 +160,14 @@ registrationOptions.forEach((link) => {
 
 const {
     data: { subscription }
-} = supabase.auth.onAuthStateChange((_event, session) => {
+} = supabase.auth.onAuthStateChange((event, session) => {
     receivedAuthEvent = true;
+
+    if (event === "SIGNED_OUT") {
+        window.location.replace("cadastro.html");
+        return;
+    }
+
     const user = session?.user || null;
 
     if (redirectRememberedUser(user)) return;

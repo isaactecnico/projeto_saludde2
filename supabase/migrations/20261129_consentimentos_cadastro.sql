@@ -1,4 +1,4 @@
--- Versoes publicadas dos documentos apresentados no cadastro.
+
 ALTER TABLE public.documentos_versoes
     DROP CONSTRAINT IF EXISTS documentos_versoes_tipo_check;
 

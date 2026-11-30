@@ -21,9 +21,6 @@ body {
     }
 }
 
-
-/* HEADER */
-
 header {
     width: 100%;
     min-height: 90px;
@@ -144,15 +141,12 @@ nav a:hover::after {
     box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
 }
 
-
-/* LOGIN SECTION */
-
 .login-section {
     width: 100%;
     min-height: 100vh;
     background:
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 35%),
-        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.1), transparent 25%),
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.06), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.05), transparent 25%),
         #ffffff;
 
     display: flex;
@@ -162,9 +156,6 @@ nav a:hover::after {
     gap: 50px;
     flex-wrap: wrap;
 }
-
-
-/* LEFT */
 
 .left-login {
     flex: 1 1 480px;
@@ -207,15 +198,12 @@ nav a:hover::after {
         text-shadow: 0 0 0px #2563EB;
     }
     50% {
-        text-shadow: 0 0 20px #2563EB;
+        text-shadow: 0 0 8px rgba(37, 99, 235, 0.35);
     }
     100% {
         text-shadow: 0 0 0px #2563EB;
     }
 }
-
-
-/* INFO */
 
 .info-box {
     margin-top: 50px;
@@ -275,12 +263,10 @@ nav a:hover::after {
     font-size: 0.95rem;
 }
 
-
-/* REGISTER BOX */
-
 .login-box {
     flex: 0 1 500px;
     width: min(100%, 500px);
+    position: relative;
     background: rgba(248, 250, 252, 0.97);
     padding: 40px 32px;
     border-radius: 25px;
@@ -288,6 +274,26 @@ nav a:hover::after {
     border: 1px solid rgba(255, 255, 255, 0.6);
     animation: slideRight 1s ease, floatBox 4s ease-in-out infinite;
     backdrop-filter: blur(10px);
+}
+
+.login-heart {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 38px;
+    height: auto;
+    pointer-events: none;
+    animation: heartPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.14);
+    }
 }
 
 @keyframes slideRight {
@@ -311,17 +317,11 @@ nav a:hover::after {
     }
 }
 
-
-/* LOGO */
-
 .login-icon {
     width: 70px;
     display: block;
     margin: 0 auto 15px auto;
 }
-
-
-/* TITULO */
 
 .login-box h1 {
     text-align: center;
@@ -337,11 +337,34 @@ nav a:hover::after {
     margin-bottom: 25px;
 }
 
-
-/* INPUTS */
-
 .input-box {
     margin-bottom: 15px;
+}
+
+.input-label {
+    margin: 0;
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.birth-input-box {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.birth-input-box input {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 380px) {
+    .birth-input-box {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
 }
 
 .input-box input {
@@ -440,9 +463,6 @@ nav a:hover::after {
     color: #6b7280;
 }
 
-
-/* BOTÃO */
-
 .btn-entrar {
     width: 100%;
     padding: 16px;
@@ -466,9 +486,6 @@ nav a:hover::after {
     cursor: not-allowed;
 }
 
-
-/* MENSAGEM */
-
 .form-message {
     min-height: 22px;
     margin-bottom: 12px;
@@ -482,17 +499,11 @@ nav a:hover::after {
     color: #0f766e;
 }
 
-
-/* LINHA */
-
 .line {
     margin: 25px 0;
     height: 1px;
     background: #e5e7eb;
 }
-
-
-/* REGISTER */
 
 .register {
     display: block;
@@ -511,9 +522,6 @@ nav a:hover::after {
 .register a:hover {
     text-decoration: underline;
 }
-
-
-/* RESPONSIVO */
 
 @media (max-width: 1100px) {
     .login-section {
@@ -566,6 +574,12 @@ nav a:hover::after {
     }
     .left-login h1 {
         font-size: 1.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-heart {
+        animation: none;
     }
 }
 

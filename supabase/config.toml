@@ -1,2 +1,5 @@
 [functions.chat-ia]
 verify_jwt = true
+
+[functions.buscar-unidade]
+verify_jwt = true

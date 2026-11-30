@@ -12,21 +12,17 @@ app.use(express.json());
 
 console.log("ARQUIVO EXECUTADO:", __filename);
 
-// Verifica a API
 app.get("/", (req, res) => {
     res.send("API Saúde Tiradentes funcionando!");
 });
 
-// Verifica a chave
 if (!process.env.API_KEY) {
     console.error("ERRO: API_KEY não encontrada no arquivo .env");
     process.exit(1);
 }
 
-// Conexão com Gemini
 const genAI = new GoogleGenerativeAI(process.env.API_KEY);
 
-// Rota do chat
 app.post("/chat", async (req, res) => {
 
     console.log("\n========== NOVA MENSAGEM ==========");
@@ -152,7 +148,6 @@ ${mensagem}
     }
 });
 
-// Inicia servidor
 app.listen(3000, () => {
 
     console.log("==================================");
