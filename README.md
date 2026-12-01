@@ -6,6 +6,9 @@ Projeto web informativo de saúde para a região de Cidade Tiradentes, em São P
 
 - **Página inicial:** apresentação da plataforma, recursos e próximos passos.
 - **Chat:** conversa com assistente virtual e histórico de mensagens.
+- **Feedback:** avaliação da experiência na página inicial para conversas anteriores e no chat após cinco mensagens.
+- **Minha conta:** consulta e edição dos dados próprios, e alteração de e-mail e senha.
+- **Painel administrativo:** lista de usuários e gerenciamento de papéis, disponível apenas para administradores e sem acesso ao histórico de conversas.
 - **Mapa:** filtro de UBS, postos de saúde e hospitais e busca da unidade mais próxima.
 - **Login:** entrada com e-mail e senha.
 - **Cadastro:** criação da conta e registro dos consentimentos.
@@ -35,8 +38,10 @@ Fluxo principal:
 1. O usuário abre a página inicial.
 2. O cadastro cria a conta no Supabase Auth e salva os dados no perfil.
 3. O login inicia uma sessão; o menu superior passa a mostrar o perfil.
-4. No chat, o usuário envia uma mensagem. O JavaScript chama a função `chat-ia`, que usa o Gemini e salva a conversa no banco.
+4. No chat, o usuário envia uma mensagem. O JavaScript chama a função `chat-ia`, que usa o Gemini e salva a conversa no banco. Após cinco mensagens na conversa, o chat oferece uma avaliação.
 5. No mapa, o usuário confirma o endereço. A função `buscar-unidade` faz a geocodificação no Nominatim/OpenStreetMap, procura unidades no Overpass API e pode usar o Gemini para redigir o resultado.
+6. Usuários com conversas salvas também podem avaliar uma conversa na página inicial e editar os próprios dados em Minha conta.
+7. Administradores acessam a lista de contas e podem alterar papéis pelo painel; as políticas do banco impedem a leitura de conversas e mensagens de outros usuários.
 
 ## Principais arquivos
 
@@ -44,6 +49,10 @@ Fluxo principal:
 
 - `index.html`, `home.css`: página inicial.
 - `chat.html`, `chat.css`, `chats.js`: tela e funcionamento do chat.
+- `feedback.js`, `home-feedback.js`: envio de avaliações vinculadas às conversas.
+- `admin.html`, `admin.css`, `admin.js`: painel restrito a administradores.
+- `perfil.html`, `perfil.css`, `perfil.js`: consulta e edição dos dados da própria conta.
+- `site-effects.css`, `site-effects.js`: transições de navegação e indicador de carregamento.
 - `mapa.html`, `mapa.css`, `mapa.js`: mapa e busca de unidades.
 - `cadastro.html`, `cadastro.css`, `cadastro.js`: login.
 - `cadastro2.html`, `cadastro2.css`, `cadastro2.js`: cadastro.
@@ -54,6 +63,7 @@ Fluxo principal:
 ### Supabase
 
 - `supabase/migrations/`: criação das tabelas, permissões e funções do banco.
+- `supabase/migrations/20261203000000_perfil_usuario_admin_privacidade.sql`: edição de perfil, papéis administrativos e restrições de leitura de dados privados.
 - `supabase/functions/chat-ia/`: atendimento do assistente virtual.
 - `supabase/functions/buscar-unidade/`: localização e pesquisa de unidades de saúde.
 - `supabase/functions/atualizar-fontes/`: atualização das fontes usadas pelo projeto.

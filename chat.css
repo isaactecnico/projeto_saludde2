@@ -627,6 +627,95 @@ header {
     animation: popIn 0.2s ease;
 }
 
+.feedback-card {
+    width: min(100%, 620px);
+    max-width: 100%;
+    padding: 18px;
+    border: 1px solid #cfe5ee;
+    background: #f3fbfe;
+}
+
+.feedback-card h3 {
+    margin-bottom: 6px;
+    color: #17425b;
+    font-size: 15px;
+}
+
+.feedback-card > p {
+    margin-bottom: 12px;
+    color: #607487;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.feedback-card form {
+    display: grid;
+    gap: 8px;
+}
+
+.feedback-card label {
+    margin-top: 3px;
+    color: #29495e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.feedback-card select,
+.feedback-card textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #cfdee7;
+    border-radius: 9px;
+    background: #fff;
+    color: #20394c;
+    font: inherit;
+    font-size: 12px;
+}
+
+.feedback-card textarea {
+    resize: vertical;
+}
+
+.feedback-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.feedback-card-actions button {
+    padding: 9px 12px;
+    border: 1px solid #087da8;
+    border-radius: 9px;
+    background: #087da8;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.feedback-card-actions .feedback-dismiss {
+    border-color: #cfdee7;
+    background: #fff;
+    color: #526a79;
+}
+
+.feedback-card-actions button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.feedback-card-status {
+    margin-top: 9px;
+    color: #287054;
+    font-size: 12px;
+}
+
+.feedback-card-status.feedback-error {
+    color: #b42318;
+}
+
 .bot {
     border: 1px solid #e8eef2;
     border-bottom-left-radius: 5px;

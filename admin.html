@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel administrativo · Saúde Tiradentes</title>
+    <link rel="stylesheet" href="admin.css?v=20261201.2">
+    <link rel="stylesheet" href="header-auth.css?v=20261201.2">
+    <link rel="stylesheet" href="site-effects.css?v=20261201.1">
+</head>
+
+<body>
+    <header>
+        <a class="logo-area brand-home" href="index.html" aria-label="Saúde Tiradentes - Página inicial">
+            <img class="logo" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="">
+            <div>
+                <h2>Saúde Tiradentes</h2>
+                <p>Painel administrativo</p>
+            </div>
+        </a>
+        <nav aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+            <a href="chat.html">Chat</a>
+        </nav>
+        <div class="header-buttons auth-actions" data-auth-controls>
+            <a class="auth-link auth-link-login" href="cadastro.html">Entrar</a>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <section class="admin-heading">
+            <p class="admin-eyebrow">Área restrita</p>
+            <h1>Painel administrativo</h1>
+            <p>Gerencie contas e papéis sem acessar o conteúdo das conversas.</p>
+        </section>
+
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite">
+            Verificando permissões...
+        </p>
+
+        <section id="admin-dashboard" hidden>
+            <div class="admin-metrics">
+                <article class="admin-card">
+                    <span>Usuários cadastrados</span>
+                    <strong id="admin-user-count">—</strong>
+                </article>
+                <article class="admin-card">
+                    <span>Feedbacks recebidos</span>
+                    <strong id="admin-feedback-count">—</strong>
+                </article>
+            </div>
+
+            <section class="admin-users-section">
+                <div class="admin-section-heading">
+                    <h2>Usuários cadastrados</h2>
+                    <label class="admin-search">
+                        <span class="sr-only">Buscar usuário</span>
+                        <input id="admin-user-search" type="search" placeholder="Buscar por nome ou e-mail">
+                    </label>
+                </div>
+                <p class="admin-privacy-note">
+                    O painel não exibe nem permite abrir mensagens ou histórico de conversas.
+                </p>
+                <div class="admin-table-wrap">
+                    <table class="admin-user-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nome</th>
+                                <th scope="col">E-mail</th>
+                                <th scope="col">Cadastro</th>
+                                <th scope="col">Situação</th>
+                                <th scope="col">Papel</th>
+                                <th scope="col">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-user-list"></tbody>
+                    </table>
+                </div>
+                <p id="admin-user-empty" class="admin-empty" hidden>Nenhum usuário corresponde à busca.</p>
+            </section>
+
+            <section class="admin-feedback-section">
+                <h2>Feedbacks recentes</h2>
+                <div id="admin-feedback-list" class="admin-feedback-list"></div>
+            </section>
+        </section>
+    </main>
+
+    <script type="module" src="admin.js?v=20261201.2"></script>
+    <script type="module" src="header-auth.js?v=20261201.2"></script>
+    <script src="site-effects.js?v=20261201.1" defer></script>
+</body>
+
+</html>

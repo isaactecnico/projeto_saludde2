@@ -95,6 +95,26 @@
     font-size: 14px;
 }
 
+.profile-account-link,
+.profile-admin-link {
+    display: block;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid #35536b;
+    border-radius: 9px;
+    color: #d7effa;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.profile-account-link:hover,
+.profile-admin-link:hover {
+    border-color: #1596c3;
+    background: rgba(21, 150, 195, 0.14);
+}
+
 .profile-signout {
     width: 100%;
     padding: 10px 14px;

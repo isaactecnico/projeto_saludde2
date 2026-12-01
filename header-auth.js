@@ -21,6 +21,7 @@ function renderAuthControls(container, user) {
     const profile = document.createElement("div");
     profile.className = "profile-menu-wrap";
     profile.dataset.profileMenu = "";
+    profile.dataset.userId = user.id;
 
     const trigger = document.createElement("button");
     trigger.className = "profile-trigger";
@@ -42,6 +43,10 @@ function renderAuthControls(container, user) {
     email.className = "profile-email";
     email.textContent = user.email || "E-mail não disponível";
     menu.append(email);
+
+    menu.append(
+        createLink("Minha conta", "perfil.html", "profile-account-link")
+    );
 
     const signOutButton = document.createElement("button");
     signOutButton.className = "profile-signout";
@@ -69,6 +74,28 @@ function renderAuthControls(container, user) {
         }
     });
     menu.append(signOutButton);
+
+    supabase.rpc("e_administrador")
+        .then(({ data, error }) => {
+            if (error) {
+                console.error("Não foi possível verificar o acesso administrativo:", error);
+                return;
+            }
+
+            if (data !== true || !profile.isConnected || profile.dataset.userId !== user.id) {
+                return;
+            }
+
+            const adminLink = createLink(
+                "Painel administrativo",
+                "admin.html",
+                "profile-admin-link"
+            );
+            menu.insertBefore(adminLink, signOutButton);
+        })
+        .catch(error => {
+            console.error("Erro ao verificar o acesso administrativo:", error);
+        });
 
     trigger.addEventListener("click", () => {
         menu.hidden = !menu.hidden;

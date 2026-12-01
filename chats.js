@@ -1,5 +1,6 @@
 
 import { supabase } from "./supabase.js";
+import { registrarFeedback } from "./feedback.js";
 
 const messages = document.getElementById("messages");
 const input = document.getElementById("input");
@@ -15,6 +16,8 @@ let isSending = false;
 let conversaId = null;
 let usuarioIdAtual = null;
 let historyRequestId = 0;
+let mensagensUsuarioNaConversa = 0;
+const feedbackSolicitadoPara = new Set();
 
 function setHistoryOpen(open) {
     chatContainer.classList.toggle("history-open", open);
@@ -223,6 +226,7 @@ async function abrirConversa(id) {
 
     const usuarioId = usuarioIdAtual;
     const requestId = ++historyRequestId;
+    mensagensUsuarioNaConversa = 0;
     messages.replaceChildren();
     addMessage("Carregando conversa...", "bot");
 
@@ -247,11 +251,136 @@ async function abrirConversa(id) {
         const remetente = mensagem.remetente === "usuario" ? "user" : "bot";
         const prefixo = remetente === "user" ? "👤 " : "🤖 ";
         addMessage(`${prefixo}${mensagem.conteudo}`, remetente);
+        if (mensagem.remetente === "usuario") {
+            mensagensUsuarioNaConversa++;
+        }
     });
 
     if (!data || data.length === 0) {
         addMessage("Esta conversa ainda não tem mensagens.", "bot");
+        return;
     }
+
+    await mostrarFeedbackSeNecessario(id, usuarioId);
+}
+
+async function mostrarFeedbackSeNecessario(id, usuarioId) {
+    if (
+        mensagensUsuarioNaConversa < 5 ||
+        feedbackSolicitadoPara.has(id)
+    ) {
+        return;
+    }
+
+    feedbackSolicitadoPara.add(id);
+
+    const { data: feedbackExistente, error } = await supabase
+        .from("feedbacks")
+        .select("id")
+        .eq("conversa_id", id)
+        .eq("usuario_id", usuarioId)
+        .maybeSingle();
+
+    if (error) {
+        feedbackSolicitadoPara.delete(id);
+        console.error("Não foi possível verificar o feedback da conversa:", error);
+        addMessage("Não foi possível verificar se esta conversa já foi avaliada.", "bot");
+        return;
+    }
+
+    if (feedbackExistente || id !== conversaId) return;
+
+    const card = document.createElement("section");
+    card.className = "message bot feedback-card";
+    card.setAttribute("aria-label", "Avalie sua experiência no chat");
+
+    const title = document.createElement("h3");
+    title.textContent = "Como está sendo sua experiência?";
+
+    const description = document.createElement("p");
+    description.textContent =
+        "Você já enviou 5 mensagens nesta conversa. Sua avaliação ajuda a melhorar o serviço. Não inclua dados pessoais ou de saúde.";
+
+    const form = document.createElement("form");
+    const ratingLabel = document.createElement("label");
+    ratingLabel.textContent = "Sua avaliação";
+    ratingLabel.htmlFor = `chat-feedback-rating-${id}`;
+
+    const rating = document.createElement("select");
+    rating.id = ratingLabel.htmlFor;
+    rating.required = true;
+    [
+        ["5", "5 — Muito boa"],
+        ["4", "4 — Boa"],
+        ["3", "3 — Regular"],
+        ["2", "2 — Ruim"],
+        ["1", "1 — Muito ruim"]
+    ].forEach(([value, text]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = text;
+        rating.append(option);
+    });
+
+    const commentLabel = document.createElement("label");
+    commentLabel.textContent = "Comentário (opcional)";
+    commentLabel.htmlFor = `chat-feedback-comment-${id}`;
+
+    const comment = document.createElement("textarea");
+    comment.id = commentLabel.htmlFor;
+    comment.maxLength = 1000;
+    comment.rows = 2;
+    comment.placeholder = "Conte como podemos melhorar.";
+
+    const actions = document.createElement("div");
+    actions.className = "feedback-card-actions";
+
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.textContent = "Enviar avaliação";
+
+    const dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.className = "feedback-dismiss";
+    dismiss.textContent = "Agora não";
+
+    const status = document.createElement("p");
+    status.className = "feedback-card-status";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+
+    actions.append(submit, dismiss);
+    form.append(ratingLabel, rating, commentLabel, comment, actions);
+    card.append(title, description, form, status);
+    messages.append(card);
+    messages.scrollTop = messages.scrollHeight;
+
+    dismiss.addEventListener("click", () => card.remove());
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        submit.disabled = true;
+        dismiss.disabled = true;
+        status.classList.remove("feedback-error");
+        status.textContent = "Enviando...";
+
+        try {
+            await registrarFeedback({
+                conversaId: id,
+                usuarioId,
+                nota: Number(rating.value),
+                comentario: comment.value
+            });
+            form.remove();
+            description.textContent = "Obrigado! Seu feedback foi enviado.";
+            status.textContent = "";
+        } catch (error) {
+            console.error("Erro ao enviar feedback do chat:", error);
+            status.classList.add("feedback-error");
+            status.textContent = error.message || "Não foi possível enviar o feedback.";
+            submit.disabled = false;
+            dismiss.disabled = false;
+        }
+    });
 }
 
 async function tratarSessao(session) {
@@ -261,6 +390,7 @@ async function tratarSessao(session) {
         historyRequestId++;
         usuarioIdAtual = null;
         conversaId = null;
+        mensagensUsuarioNaConversa = 0;
         mostrarListaVazia("Entre na sua conta para ver suas conversas.");
         messages.replaceChildren();
         addMessage(
@@ -327,6 +457,7 @@ async function send() {
             mensagem: texto,
             ...(conversaId ? { conversa_id: conversaId } : {})
         };
+        const conversaAnteriorId = conversaId;
 
         const { data, error } =
             await supabase.functions.invoke("chat-ia", {
@@ -417,6 +548,9 @@ async function send() {
 
         if (data?.conversa_id) {
             salvarConversa(data.conversa_id);
+            mensagensUsuarioNaConversa = conversaAnteriorId === data.conversa_id
+                ? mensagensUsuarioNaConversa + 1
+                : 1;
             await carregarHistorico(usuarioId);
         }
 
@@ -438,6 +572,9 @@ async function send() {
             data.fontes,
             respostaElement
         );
+        if (data?.conversa_id) {
+            await mostrarFeedbackSeNecessario(data.conversa_id, usuarioId);
+        }
 
         if (data.registro_avaliacao === false) {
             console.warn(
@@ -480,6 +617,7 @@ function novaConversa() {
     if (isSending) return;
 
     conversaId = null;
+    mensagensUsuarioNaConversa = 0;
 
     if (usuarioIdAtual) {
         try {

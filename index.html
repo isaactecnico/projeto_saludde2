@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saúde Tiradentes</title>
     <meta name="description" content="Orientação inicial em saúde e informações para encontrar atendimento em Tiradentes.">
-    <link rel="stylesheet" href="home.css?v=20261129.1">
-    <link rel="stylesheet" href="header-auth.css?v=20261129.1">
+    <link rel="stylesheet" href="home.css?v=20261201.2">
+    <link rel="stylesheet" href="header-auth.css?v=20261201.2">
     <link rel="stylesheet" href="site-footer.css?v=20261129.1">
+    <link rel="stylesheet" href="site-effects.css?v=20261201.1">
 </head>
 
 <body>
@@ -214,6 +215,35 @@
             </div>
         </section>
 
+        <section class="home-feedback-section" id="home-feedback" hidden aria-labelledby="home-feedback-title">
+            <div class="home-container home-feedback-panel">
+                <div>
+                    <p class="home-eyebrow">Sua opinião</p>
+                    <h2 id="home-feedback-title">Como foi sua experiência?</h2>
+                    <p>Avalie uma conversa anterior. Não inclua informações pessoais ou de saúde no comentário.</p>
+                </div>
+                <form id="home-feedback-form" class="home-feedback-form" hidden>
+                    <label for="home-feedback-conversation">Conversa</label>
+                    <select id="home-feedback-conversation" required></select>
+
+                    <label for="home-feedback-rating">Sua avaliação</label>
+                    <select id="home-feedback-rating" required>
+                        <option value="5">5 — Muito boa</option>
+                        <option value="4">4 — Boa</option>
+                        <option value="3">3 — Regular</option>
+                        <option value="2">2 — Ruim</option>
+                        <option value="1">1 — Muito ruim</option>
+                    </select>
+
+                    <label for="home-feedback-comment">Comentário (opcional)</label>
+                    <textarea id="home-feedback-comment" maxlength="1000" rows="3"
+                        placeholder="Conte como podemos melhorar, sem incluir dados pessoais ou de saúde."></textarea>
+                    <button class="home-button home-button-primary" type="submit">Enviar feedback</button>
+                </form>
+                <p id="home-feedback-status" class="home-feedback-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
         <section class="home-cta">
             <div class="home-container home-cta-panel">
                 <div>
@@ -244,7 +274,9 @@
         </p>
     </footer>
 
-    <script type="module" src="header-auth.js?v=20261130.1"></script>
+    <script type="module" src="header-auth.js?v=20261201.2"></script>
+    <script type="module" src="home-feedback.js?v=20261201.1"></script>
+    <script src="site-effects.js?v=20261201.1" defer></script>
 </body>
 
 </html>
