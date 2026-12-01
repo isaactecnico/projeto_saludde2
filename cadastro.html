@@ -9,31 +9,41 @@
     <link rel="stylesheet" href="header-auth.css?v=20261201.2">
     <link rel="stylesheet" href="site-effects.css?v=20261201.1">
     <link rel="stylesheet" href="site-footer.css?v=20261129.1">
+    <link rel="stylesheet" href="site-navigation.css?v=20261201.2">
 </head>
 
 <body>
 
-    <header>
-
-        <a class="logo-area brand-home" href="index.html?v=20261129.1" aria-label="Saúde Tiradentes - Página inicial">
-
-            <img class="logo" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="logo">
-
+    <header class="site-header">
+        <button class="site-menu-toggle" type="button" aria-label="Abrir menu de navegação"
+            aria-controls="site-navigation-menu" aria-expanded="false" data-site-menu-toggle>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+        <a class="logo-area brand-home site-brand" href="index.html?v=20261129.1"
+            aria-label="Saúde Tiradentes - Página inicial">
+            <img class="logo" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="">
             <div>
                 <h2>Saúde Tiradentes</h2>
                 <p>Cuidando da nossa cidade</p>
             </div>
         </a>
-
-        <nav>
-            <a href="chat.html">Chat</a>
-            <a href="mapa.html">Mapa</a>
+        <nav class="site-navigation-menu" id="site-navigation-menu"
+            aria-label="Menu de navegação" data-site-navigation-menu hidden>
+            <div class="site-menu-pages">
+                <a href="index.html?v=20261129.1">Início</a>
+                <a href="chat.html">Chat</a>
+                <a href="mapa.html">Mapa</a>
+            </div>
+            <div class="site-menu-legal" aria-label="Informações legais">
+                <a href="termos-privacidade.html#termos">Termos de Uso</a>
+                <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>
+            </div>
         </nav>
-
         <div class="header-buttons auth-actions" data-auth-controls>
             <a class="auth-link auth-link-login" href="cadastro.html">Entrar</a>
         </div>
-
     </header>
 
     <section class="login-section">
@@ -150,6 +160,7 @@
     <script type="module" src="cadastro.js?v=20261129.1"></script>
     <script type="module" src="header-auth.js?v=20261201.2"></script>
     <script src="site-effects.js?v=20261201.1" defer></script>
+    <script src="site-navigation.js?v=20261201.2" defer></script>
 
 </body>
 

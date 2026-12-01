@@ -7,134 +7,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Encontre unidades básicas de saúde, postos de saúde e hospitais próximos em Cidade Tiradentes.">
     <title>Mapa de Unidades de Saúde | Saúde Tiradentes</title>
-    <link rel="stylesheet" href="mapa.css?v=20261130.3">
+    <link rel="stylesheet" href="mapa.css?v=20261201.7">
     <link rel="stylesheet" href="header-auth.css?v=20261201.2">
     <link rel="stylesheet" href="site-effects.css?v=20261201.1">
     <link rel="stylesheet" href="site-footer.css?v=20261129.1">
+    <link rel="stylesheet" href="site-navigation.css?v=20261201.2">
 </head>
 
 <body>
 
-    <header>
-        <a class="logo brand-home" href="index.html?v=20261129.1" aria-label="Saúde Tiradentes - Página inicial">
-            <img class="logo-img" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="Logo Saúde Tiradentes">
+    <header class="site-header">
+        <button class="site-menu-toggle" type="button" aria-label="Abrir menu de navegação"
+            aria-controls="site-navigation-menu" aria-expanded="false" data-site-menu-toggle>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+        <a class="logo-area brand-home site-brand" href="index.html?v=20261129.1"
+            aria-label="Saúde Tiradentes - Página inicial">
+            <img class="logo" src="img/ChatGPT Image 30 de abr. de 2026, 20_51_37.png" alt="">
             <div>
                 <h2>Saúde Tiradentes</h2>
                 <p>Cuidando da nossa cidade</p>
             </div>
         </a>
-
-        <nav>
-             <a href="index.html?v=20261129.1">Início</a>
-            <a href="chat.html">Chat</a>
-            <a href="mapa.html" class="active">Mapa</a>
-        </nav>
-
         <div class="buttons auth-actions" data-auth-controls>
             <a class="auth-link auth-link-login" href="cadastro.html">Entrar</a>
         </div>
+        <nav class="site-navigation-menu" id="site-navigation-menu"
+            aria-label="Menu de navegação" data-site-navigation-menu hidden>
+            <div class="site-menu-pages">
+                <a href="index.html?v=20261129.1">Início</a>
+                <a href="chat.html">Chat</a>
+                <a href="mapa.html" aria-current="page">Mapa</a>
+            </div>
+            <div class="site-menu-legal" aria-label="Informações legais">
+                <a href="termos-privacidade.html#termos">Termos de Uso</a>
+                <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>
+            </div>
+        </nav>
     </header>
 
-    <section class="top">
-        <h1>Mapa de <span>Saúde</span></h1>
-        <p>Encontre UBS, postos de saúde e hospitais em Cidade Tiradentes, São Paulo.</p>
-
-        <div class="search-box">
-            <label for="health-service-filter">Filtrar por tipo de atendimento</label>
-
-            <select id="health-service-filter">
-                <option value="ubs" selected>UBS</option>
-                <option value="postos">Postos de saúde</option>
-                <option value="hospitais">Hospitais</option>
-                <option value="all">Todos os serviços</option>
-            </select>
-
-            <a class="btn-primary" data-map-search
-                href="https://www.google.com/maps/search/?api=1&amp;query=UBS+em+Cidade+Tiradentes%2C+S%C3%A3o+Paulo%2C+SP"
-                target="_blank" rel="noopener noreferrer">
-                Buscar seleção no Google Maps
-            </a>
-        </div>
-
-        <form class="nearest-search" id="nearest-search-form" method="post">
-            <label for="nearest-address">Seu endereço</label>
-
-            <input
-                id="nearest-address"
-                type="text"
-                autocomplete="street-address"
-                placeholder="Rua, número, bairro e cidade"
-                required
-                minlength="5"
-                maxlength="250">
-
-            <label class="location-consent">
-                <input id="location-consent" type="checkbox" required>
-
-                <span>
-                    Concordo que o endereço informado seja enviado ao OpenStreetMap
-                    Nominatim para localizar suas coordenadas, que serão utilizadas
-                    pelo Overpass API para procurar unidades de saúde próximas.
-                    O endereço não será enviado ao Gemini nem armazenado pelo
-                    Saúde Tiradentes nessa busca.
-                </span>
-            </label>
-
-            <button class="btn-primary nearest-submit" id="nearest-search-button" type="submit">
-                Encontrar a unidade mais próxima
-            </button>
-
-            <p class="nearest-search-note">
-                A busca exige entrar na sua conta. O endereço não será salvo pelo
-                Saúde Tiradentes. Consulte a
-                <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>.
-                Dados ©
-                <a href="https://www.openstreetmap.org/copyright"
-                    target="_blank" rel="noopener noreferrer">
-                    OpenStreetMap contributors
-                </a>.
-            </p>
-        </form>
-
-        <p class="nearest-search-status" id="nearest-search-status" role="status" aria-live="polite"></p>
-
-        <div class="nearest-search-result" id="nearest-search-result" aria-live="polite"></div>
-    </section>
-
-    <section class="main">
-
-        <div class="map">
+    <main class="map-page">
+        <div class="map" aria-label="Mapa interativo de unidades de saúde">
             <iframe
                 id="health-map"
                 title="Mapa de unidades de saúde em Cidade Tiradentes, São Paulo"
                 src="https://maps.google.com/maps?q=UBS%20em%20Cidade%20Tiradentes%2C%20S%C3%A3o%20Paulo%2C%20SP&ll=-23.5846%2C-46.4074&z=14&output=embed"
-                loading="lazy">
+                loading="eager"
+                referrerpolicy="no-referrer-when-downgrade">
             </iframe>
 
             <div class="map-badge">
-                <h3>Cidade Tiradentes, SP</h3>
-                <p>Unidades de saúde próximas</p>
+                <span class="map-badge-dot" aria-hidden="true"></span>
+                <div>
+                    <strong>Cidade Tiradentes, SP</strong>
+                    <span>Unidades de saúde</span>
+                </div>
             </div>
         </div>
 
-        <div class="side">
-            <div class="card">
-                <h3>Encontre atendimento</h3>
+        <aside class="map-sidebar" aria-label="Busca de unidades de saúde">
+            <section class="map-panel map-intro">
+                <p class="map-eyebrow">Saúde perto de você</p>
+                <h1>Encontre uma <span>unidade de saúde</span></h1>
+                <p>Explore o mapa ou filtre UBS, postos e hospitais em Cidade Tiradentes.</p>
+            </section>
 
-                <p>
-                    Filtre UBS, postos de saúde ou hospitais e confirme horários
-                    e serviços diretamente com cada estabelecimento.
-                </p>
-
-                <a class="btn-primary full" data-map-search
+            <section class="map-panel map-controls" aria-labelledby="map-filter-title">
+                <h2 id="map-filter-title">Buscar atendimento</h2>
+                <label for="health-service-filter">Tipo de unidade</label>
+                <select id="health-service-filter">
+                    <option value="ubs" selected>UBS</option>
+                    <option value="postos">Postos de saúde</option>
+                    <option value="hospitais">Hospitais</option>
+                    <option value="all">Todos os serviços</option>
+                </select>
+                <a class="map-button map-button-secondary" data-map-search
                     href="https://www.google.com/maps/search/?api=1&amp;query=UBS+em+Cidade+Tiradentes%2C+S%C3%A3o+Paulo%2C+SP"
                     target="_blank" rel="noopener noreferrer">
                     Abrir busca no Google Maps
                 </a>
-            </div>
-        </div>
+                <p class="map-helper">
+                    Confirme horários e serviços diretamente com cada estabelecimento.
+                </p>
+            </section>
 
-    </section>
+            <details class="map-panel nearest-panel">
+                <summary>Encontrar a unidade mais próxima</summary>
+                <form class="nearest-search" id="nearest-search-form" method="post">
+                    <label for="nearest-address">Seu endereço</label>
+                    <input
+                        id="nearest-address"
+                        type="text"
+                        autocomplete="street-address"
+                        placeholder="Rua, número, bairro e cidade"
+                        required
+                        minlength="5"
+                        maxlength="250">
+
+                    <label class="location-consent">
+                        <input id="location-consent" type="checkbox" required>
+                        <span>
+                            Concordo que o endereço seja enviado ao OpenStreetMap Nominatim
+                            para localizar coordenadas e procurar unidades próximas pelo
+                            Overpass API. Ele não será enviado ao Gemini nem armazenado
+                            pelo Saúde Tiradentes nessa busca.
+                        </span>
+                    </label>
+
+                    <button class="map-button map-button-primary nearest-submit" id="nearest-search-button" type="submit">
+                        Encontrar unidade mais próxima
+                    </button>
+
+                    <p class="nearest-search-note">
+                        A busca exige entrar na sua conta e o endereço não será salvo.
+                        Consulte a <a href="termos-privacidade.html#privacidade">Política de Privacidade</a>.
+                        Dados © <a href="https://www.openstreetmap.org/copyright"
+                            target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.
+                    </p>
+                </form>
+                <p class="nearest-search-status" id="nearest-search-status" role="status" aria-live="polite"></p>
+                <div class="nearest-search-result" id="nearest-search-result" aria-live="polite"></div>
+            </details>
+        </aside>
+
+    </main>
 
     <footer class="site-footer">
         <div class="site-footer-inner">
@@ -155,8 +153,9 @@
     </footer>
 
     <script type="module" src="header-auth.js?v=20261201.2"></script>
-    <script type="module" src="mapa.js?v=20261130.3"></script>
+    <script type="module" src="mapa.js?v=20261201.5"></script>
     <script src="site-effects.js?v=20261201.1" defer></script>
+    <script src="site-navigation.js?v=20261201.2" defer></script>
 
 </body>
 

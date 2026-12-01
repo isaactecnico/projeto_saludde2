@@ -152,7 +152,6 @@ nearestSearchForm.addEventListener("submit", async event => {
                 : "Não foi possível concluir a busca. Tente novamente.";
     } finally {
         nearestSearchButton.disabled = false;
-        nearestSearchButton.textContent =
-            "Encontrar a UBS mais próxima com a IA";
+        nearestSearchButton.textContent = "Encontrar unidade mais próxima";
     }
 });

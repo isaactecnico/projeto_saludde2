@@ -9,7 +9,7 @@ Projeto web informativo de saúde para a região de Cidade Tiradentes, em São P
 - **Feedback:** avaliação da experiência na página inicial para conversas anteriores e no chat após cinco mensagens.
 - **Minha conta:** consulta e edição dos dados próprios, e alteração de e-mail e senha.
 - **Painel administrativo:** lista de usuários e gerenciamento de papéis, disponível apenas para administradores e sem acesso ao histórico de conversas.
-- **Mapa:** filtro de UBS, postos de saúde e hospitais e busca da unidade mais próxima.
+- **Mapa:** mapa em destaque, navegação recolhida em menu acessível, filtro de UBS, postos e hospitais e busca da unidade mais próxima.
 - **Login:** entrada com e-mail e senha.
 - **Cadastro:** criação da conta e registro dos consentimentos.
 - **Termos e Privacidade:** informações sobre uso da plataforma e tratamento de dados.
