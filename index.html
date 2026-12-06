@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saúde Tiradentes</title>
     <meta name="description" content="Orientação inicial em saúde e informações para encontrar atendimento em Tiradentes.">
-    <link rel="stylesheet" href="home.css?v=20261201.2">
+    <link rel="stylesheet" href="home.css?v=20261206.4">
     <link rel="stylesheet" href="header-auth.css?v=20261201.2">
     <link rel="stylesheet" href="site-footer.css?v=20261129.1">
     <link rel="stylesheet" href="site-effects.css?v=20261201.1">
@@ -61,9 +61,30 @@
                         Encontre informações iniciais sobre saúde, converse com nosso assistente virtual
                         e descubra caminhos para buscar atendimento presencial.
                     </p>
+                    <form class="home-chat-starter" id="home-chat-starter" hidden>
+                        <label for="home-chat-message">Como você está se sentindo hoje?</label>
+                        <p>Conte sua dúvida para começar uma conversa.</p>
+                        <textarea id="home-chat-message" rows="2" required
+                            placeholder="Escreva sua mensagem..."></textarea>
+                        <div class="home-chat-starter-actions">
+                            <p class="home-chat-starter-note">
+                                Não inclua dados pessoais. Sua mensagem fica nesta aba até ser enviada.
+                                Emergência: 192.
+                            </p>
+                            <button class="home-button home-button-primary" type="submit">
+                                Conversar
+                            </button>
+                        </div>
+                        <p class="home-chat-starter-status" id="home-chat-starter-status"
+                            role="status" aria-live="polite"></p>
+                    </form>
                     <div class="home-actions">
-                        <a class="home-button home-button-primary" href="cadastro2.html"
-                            data-authenticated-href="chat.html" data-authenticated-label="Conhecer o Chat">Conhecer o Chat</a>
+                        <a class="home-button home-button-primary" href="cadastro.html"
+                            data-registration-option
+                            data-authenticated-href="chat.html" data-authenticated-label="Voltar ao chat"
+                            data-chat-entry data-chat-label-first="Conhecer o Chat"
+                            data-chat-label-history="Voltar ao chat"
+                            data-chat-hide-authenticated="without-history">Conhecer o Chat</a>
                         <a class="home-button home-button-secondary" href="#plataforma">Saiba como funciona</a>
                     </div>
                     <p class="home-hero-note">
@@ -119,7 +140,12 @@
                             Relate o que está sentindo com suas próprias palavras e receba informações
                             gerais geradas por inteligência artificial.
                         </p>
-                        <a href="chat.html">Conhecer o chat <span aria-hidden="true">→</span></a>
+                        <a href="chat.html" data-chat-entry data-chat-label-first="Conhecer o chat"
+                            data-chat-hide-authenticated="always"
+                            data-chat-label-history="Voltar ao chat">
+                            <span data-chat-entry-label>Conhecer o chat</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
                     </article>
 
                     <article class="home-feature-card">
@@ -263,7 +289,9 @@
                     <p>Encontre informações de saúde e inicie uma conversa com nosso assistente virtual.</p>
                 </div>
                 <a class="home-button home-button-light" href="cadastro2.html"
-                    data-authenticated-href="chat.html" data-authenticated-label="Acessar o Chat">Acessar o Chat</a>
+                    data-authenticated-href="chat.html" data-authenticated-label="Acessar o Chat"
+                    data-chat-entry data-chat-label-first="Acessar o Chat"
+                    data-chat-label-history="Voltar ao chat">Acessar o Chat</a>
             </div>
         </section>
     </main>
@@ -287,6 +315,7 @@
 
     <script type="module" src="header-auth.js?v=20261201.2"></script>
     <script type="module" src="home-feedback.js?v=20261201.1"></script>
+    <script type="module" src="home-chat.js?v=20261206.5"></script>
     <script src="site-effects.js?v=20261201.1" defer></script>
     <script src="site-navigation.js?v=20261201.2" defer></script>
 </body>

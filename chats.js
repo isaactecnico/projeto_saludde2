@@ -11,8 +11,10 @@ const chatContainer = document.querySelector(".chat-container");
 const historyToggle = document.getElementById("history-toggle");
 const historyClose = document.getElementById("history-close");
 const historyMediaQuery = window.matchMedia("(max-width: 1000px)");
+const pendingMessageKey = "saude_tiradentes_mensagem_inicial";
 
 let isSending = false;
+let pendingMessageStarted = false;
 let conversaId = null;
 let usuarioIdAtual = null;
 let historyRequestId = 0;
@@ -405,6 +407,42 @@ async function tratarSessao(session) {
     usuarioIdAtual = usuario.id;
     carregarConversa(usuario.id);
     await carregarHistorico(usuario.id);
+    await iniciarMensagemPendente();
+}
+
+async function iniciarMensagemPendente() {
+    if (pendingMessageStarted) return;
+
+    let message;
+
+    try {
+        message = sessionStorage.getItem(pendingMessageKey);
+    } catch (error) {
+        console.error("Não foi possível recuperar a mensagem inicial:", error);
+        addMessage("Não foi possível recuperar sua mensagem inicial.", "bot");
+        return;
+    }
+
+    if (!message?.trim()) return;
+
+    pendingMessageStarted = true;
+
+    try {
+        sessionStorage.removeItem(pendingMessageKey);
+    } catch (error) {
+        pendingMessageStarted = false;
+        input.value = message;
+        console.error("Não foi possível limpar a mensagem inicial:", error);
+        addMessage(
+            "Sua mensagem está no campo. Revise-a e envie para iniciar a conversa.",
+            "bot"
+        );
+        return;
+    }
+
+    novaConversa();
+    input.value = message;
+    await send();
 }
 
 async function send() {
