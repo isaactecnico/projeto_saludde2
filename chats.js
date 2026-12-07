@@ -683,7 +683,6 @@ function novaConversa() {
 }
 
 window.send = send;
-window.quick = quick;
 window.novaConversa = novaConversa;
 
 chatForm.addEventListener("submit", event => {
