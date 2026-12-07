@@ -682,24 +682,6 @@ function novaConversa() {
     );
 }
 
-function quick(tipo) {
-    const perguntas = {
-        consulta: "Como faço para marcar uma consulta?",
-        vacina: "Onde posso tomar vacina?",
-        exames: "Como funciona para fazer exames?",
-        horario: "Qual o horário de atendimento?",
-        emergencia: "Qual o contato de emergência?"
-    };
-
-    const pergunta = perguntas[tipo];
-
-    if (!pergunta || isSending) return;
-
-    input.value = pergunta;
-
-    send();
-}
-
 window.send = send;
 window.quick = quick;
 window.novaConversa = novaConversa;
